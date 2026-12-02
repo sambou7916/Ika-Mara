@@ -259,6 +259,10 @@ Exécuter : `npx tsx scripts/seed.ts`
 | Agent 1 | AGT001 | 111111 |
 | Agent 2 | AGT002 | 222222 |
 
+> **Production (ika-mara.vercel.app)** : les agents de démonstration AGT001 et AGT002
+> et leurs données ont été supprimés (2026-12-02). Ne **jamais** lancer `npm run seed`
+> sur la base de production : il recréerait des comptes et des données fictives.
+
 20 membres créés (10 par agent), avec souscriptions et dépôts.
 
 ---
