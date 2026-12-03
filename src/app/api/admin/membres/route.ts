@@ -207,7 +207,19 @@ export async function POST(request: NextRequest) {
     }
 
     let membreId = id;
-    let numeroFinal = numero;
+    // Numéro toujours sur 4 chiffres (279 → 0279) : l'agent cherche les
+    // membres au dépôt avec exactement 4 chiffres.
+    let numeroFinal: string | undefined =
+      typeof numero === "string" && numero.trim() ? numero.trim() : undefined;
+    if (numeroFinal !== undefined) {
+      if (!/^\d{1,4}$/.test(numeroFinal)) {
+        return NextResponse.json(
+          { success: false, error: "Le numéro d'adhérent doit comporter de 1 à 4 chiffres" },
+          { status: 400 }
+        );
+      }
+      numeroFinal = numeroFinal.padStart(4, "0");
+    }
 
     // Si création, attribuer le prochain numéro si non fourni
     if (!membreId) {
