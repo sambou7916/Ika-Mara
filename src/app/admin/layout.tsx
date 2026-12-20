@@ -22,6 +22,7 @@ const NAV_GROUPS: { titre: string; items: NavItem[] }[] = [
       { href: "/admin", label: "Tableau de bord", icon: "dashboard" },
       { href: "/admin/membres", label: "Membres", icon: "users" },
       { href: "/admin/agents", label: "Agents", icon: "user" },
+      { href: "/admin/retards", label: "Retards de versement", icon: "alert" },
     ],
   },
   {
