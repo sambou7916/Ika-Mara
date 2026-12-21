@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { formatMontant, formatDate, formatDateTime } from "@/lib/utils/format";
@@ -227,13 +228,13 @@ export default function AdminParametresPage() {
         <div
           className={`flex items-center justify-between rounded-xl p-4 text-sm font-medium shadow-lg transition-all ${
             notification.type === "ok"
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-700 text-white"
               : "bg-rose-600 text-white"
           }`}
         >
           <span>{notification.msg}</span>
-          <button onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
-            ✕
+          <button aria-label="Fermer" onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </button>
         </div>
       )}
@@ -260,7 +261,7 @@ export default function AdminParametresPage() {
           disabled={exportLoading}
           className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-black active:scale-95 disabled:opacity-50"
         >
-          <span>💾</span>
+          <span><Icon name="download" className="inline h-4 w-4 align-[-0.15em]" /></span>
           {exportLoading ? "Sauvegarde en cours…" : "Sauvegarde / Export complet"}
         </button>
       </div>

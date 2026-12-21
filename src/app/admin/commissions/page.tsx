@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { formatMontant, formatDate, formatDateTime, badgeVolet, libelleVolet } from "@/lib/utils/format";
@@ -235,13 +236,13 @@ export default function AdminCommissionsPage() {
         <div
           className={`flex items-center justify-between rounded-xl p-4 text-sm font-medium shadow-lg transition-all ${
             notification.type === "ok"
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-700 text-white"
               : "bg-rose-600 text-white"
           }`}
         >
           <span>{notification.msg}</span>
-          <button onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
-            ✕
+          <button aria-label="Fermer" onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </button>
         </div>
       )}
@@ -291,14 +292,14 @@ export default function AdminCommissionsPage() {
 
           {cloture.est_cloture ? (
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">
-              <span>✅</span> Mois déjà clôturé
+              <span><Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /></span> Mois déjà clôturé
             </span>
           ) : (
             <button
               onClick={() => setShowClotureModal(true)}
-              className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-amber-700 active:scale-95"
+              className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-amber-800 active:scale-95"
             >
-              ⚡ Clôturer le mois de {MOIS_NOMS[mois - 1]}
+              <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> Clôturer le mois de {MOIS_NOMS[mois - 1]}
             </button>
           )}
         </div>
@@ -322,7 +323,7 @@ export default function AdminCommissionsPage() {
       {/* Cartes métriques clés */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Commissions acquises
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-emerald-700 sm:text-2xl">
@@ -332,7 +333,7 @@ export default function AdminCommissionsPage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             À prélever
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-amber-700 sm:text-2xl">
@@ -342,7 +343,7 @@ export default function AdminCommissionsPage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Souscriptions actives
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-gray-900 sm:text-2xl">
@@ -412,7 +413,7 @@ export default function AdminCommissionsPage() {
             <button
               onClick={() => fetchData()}
               disabled={loading}
-              className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700 active:scale-95 disabled:opacity-50"
+              className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-bold text-white hover:bg-amber-800 active:scale-95 disabled:opacity-50"
             >
               {loading ? "Chargement…" : "Appliquer les filtres"}
             </button>
@@ -434,7 +435,7 @@ export default function AdminCommissionsPage() {
             disabled={lignes.length === 0}
             className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100 disabled:opacity-40"
           >
-            <span>📥 Exporter Excel (.csv)</span>
+            <span><Icon name="download" className="inline h-4 w-4 align-[-0.15em]" /> Exporter Excel (.csv)</span>
           </button>
         </div>
       </div>
@@ -585,7 +586,7 @@ export default function AdminCommissionsPage() {
                 type="button"
                 onClick={handleCloturerMois}
                 disabled={clotureLoading}
-                className="rounded-xl bg-amber-600 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-amber-700 active:scale-95 disabled:opacity-40"
+                className="rounded-xl bg-amber-700 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-amber-800 active:scale-95 disabled:opacity-40"
               >
                 {clotureLoading ? "Clôture en cours…" : "Confirmer la clôture"}
               </button>

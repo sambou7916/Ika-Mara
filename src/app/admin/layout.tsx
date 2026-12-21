@@ -89,10 +89,10 @@ export default function AdminLayout({
     href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
 
   const navigation = (
-    <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Navigation principale">
+    <nav className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Navigation principale">
       {NAV_GROUPS.map((groupe) => (
         <div key={groupe.titre}>
-          <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-400/80">
+          <p className="px-3 pb-2 text-xs font-bold uppercase tracking-[0.14em] text-accent-400">
             {groupe.titre}
           </p>
           <ul className="space-y-0.5">
@@ -104,10 +104,10 @@ export default function AdminLayout({
                     href={item.href}
                     aria-current={actif ? "page" : undefined}
                     className={cn(
-                      "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      "group flex items-center gap-3 min-h-[44px] rounded-lg lg:min-h-0 px-3 py-2 text-sm font-medium transition-colors",
                       actif
                         ? "bg-white/10 text-white ring-1 ring-inset ring-white/10"
-                        : "text-primary-100/75 hover:bg-white/5 hover:text-white"
+                        : "text-primary-100/90 hover:bg-white/5 hover:text-white"
                     )}
                   >
                     <Icon
@@ -135,7 +135,7 @@ export default function AdminLayout({
     <div className="border-t border-white/10 p-3">
       <Link
         href="/agent"
-        className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-primary-100/75 transition-colors hover:bg-white/5 hover:text-white"
+        className="flex items-center gap-3 min-h-[44px] rounded-lg lg:min-h-0 px-3 py-2 text-sm font-medium text-primary-100/90 transition-colors hover:bg-white/5 hover:text-white"
       >
         <Icon name="phone" className="h-5 w-5 text-primary-300/70" />
         Aperçu espace agent
@@ -143,7 +143,7 @@ export default function AdminLayout({
       <button
         type="button"
         onClick={handleLogout}
-        className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-red-300 transition-colors hover:bg-red-500/10 hover:text-red-200"
+        className="mt-1 flex w-full items-center gap-3 min-h-[44px] rounded-lg lg:min-h-0 px-3 py-2 text-sm font-medium text-red-300 transition-colors hover:bg-red-500/10 hover:text-red-200"
       >
         <Icon name="logout" className="h-5 w-5" />
         Se déconnecter
@@ -166,7 +166,7 @@ export default function AdminLayout({
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
       {/* ----------------- MENU LATÉRAL (ordinateur) ----------------- */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-gradient-to-b from-primary-900 to-primary-950 lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-[17rem] shrink-0 flex-col bg-gradient-to-b from-primary-900 to-primary-950 lg:flex">
         <div className="flex h-16 items-center border-b border-white/10 px-5">{logo}</div>
         {navigation}
         {piedDeMenu}
@@ -185,7 +185,7 @@ export default function AdminLayout({
               <button
                 type="button"
                 onClick={() => setIsMobileDrawerOpen(false)}
-                className="btn h-9 w-9 p-0 text-primary-100 hover:bg-white/10 hover:text-white"
+                className="btn h-11 w-11 p-0 text-primary-100 hover:bg-white/10 hover:text-white"
                 aria-label="Fermer le menu"
               >
                 <Icon name="close" />
@@ -204,7 +204,7 @@ export default function AdminLayout({
           <button
             type="button"
             onClick={() => setIsMobileDrawerOpen(true)}
-            className="btn h-9 w-9 p-0 text-white hover:bg-white/10"
+            className="btn h-11 w-11 p-0 text-white hover:bg-white/10"
             aria-label="Ouvrir le menu"
           >
             <Icon name="menu" />

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -320,9 +321,9 @@ export default function AdminMembresPage() {
           {selectedIds.length > 0 && (
             <button
               onClick={() => setShowReaffectModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-bold text-white shadow hover:bg-amber-700 active:scale-98 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2 text-xs font-bold text-white shadow hover:bg-amber-800 active:scale-98 transition"
             >
-              <span>🔄</span>
+              <span><Icon name="cycle" className="inline h-4 w-4 align-[-0.15em]" /></span>
               <span>Réaffecter ({selectedIds.length})</span>
             </button>
           )}
@@ -331,7 +332,7 @@ export default function AdminMembresPage() {
             onClick={handleOpenCreate}
             className="inline-flex items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-primary-800 active:scale-98 transition"
           >
-            <span>➕</span>
+            <span><Icon name="plus" className="inline h-4 w-4 align-[-0.15em]" /></span>
             <span>Nouveau membre</span>
           </button>
         </div>
@@ -463,7 +464,7 @@ export default function AdminMembresPage() {
             <tbody className="divide-y divide-gray-100 font-medium">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="p-8 text-center text-gray-400">
+                  <td colSpan={8} className="p-8 text-center text-gray-500">
                     Chargement des membres…
                   </td>
                 </tr>
@@ -511,7 +512,7 @@ export default function AdminMembresPage() {
                             <p className="font-bold text-gray-900">
                               {m.prenom} {m.nom}
                             </p>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-gray-500">
                               {m.profession || "Profession non renseignée"}
                             </p>
                           </div>
@@ -532,7 +533,7 @@ export default function AdminMembresPage() {
                           {m.profiles?.nom || "Non assigné"}
                         </span>
                         {m.profiles?.identifiant && (
-                          <span className="block text-xs font-mono text-gray-400">
+                          <span className="block text-xs font-mono text-gray-500">
                             {m.profiles.identifiant}
                           </span>
                         )}
@@ -558,7 +559,7 @@ export default function AdminMembresPage() {
                               </span>
                             ))
                           ) : (
-                            <span className="text-xs text-gray-400 italic">
+                            <span className="text-xs text-gray-500 italic">
                               Aucun volet actif
                             </span>
                           )}
@@ -589,7 +590,7 @@ export default function AdminMembresPage() {
                             className="rounded-lg border border-gray-200 p-1.5 text-xs text-gray-700 hover:bg-gray-100"
                             title="Modifier"
                           >
-                            ✏️
+                            <Icon name="edit" className="inline h-4 w-4 align-[-0.15em]" />
                           </button>
                           <button
                             onClick={(e) =>
@@ -602,7 +603,7 @@ export default function AdminMembresPage() {
                             className="rounded-lg border border-red-200 p-1.5 text-xs text-red-600 hover:bg-red-50"
                             title="Désactiver / Supprimer"
                           >
-                            🚫
+                            <Icon name="ban" className="inline h-4 w-4 align-[-0.15em]" />
                           </button>
                           <Link
                             href={`/admin/membres/${m.id}`}
@@ -617,7 +618,7 @@ export default function AdminMembresPage() {
                 })
               ) : (
                 <tr>
-                  <td colSpan={8} className="p-8 text-center text-gray-400">
+                  <td colSpan={8} className="p-8 text-center text-gray-500">
                     Aucun membre correspondant à votre recherche.
                   </td>
                 </tr>
@@ -697,7 +698,7 @@ export default function AdminMembresPage() {
                 <button
                   type="submit"
                   disabled={isReaffecting || !targetAgentId}
-                  className="flex-1 rounded-xl bg-amber-600 py-2.5 text-xs font-bold text-white shadow hover:bg-amber-700 disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-amber-700 py-2.5 text-xs font-bold text-white shadow hover:bg-amber-800 disabled:opacity-50"
                 >
                   {isReaffecting ? "Transfert en cours…" : "Confirmer le transfert"}
                 </button>
@@ -721,7 +722,7 @@ export default function AdminMembresPage() {
             <form onSubmit={handleSaveMembre} className="mt-5 space-y-5">
               {/* Section Identité */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
                   1. Identité & Coordonnées
                 </h4>
 
@@ -862,7 +863,7 @@ export default function AdminMembresPage() {
 
               {/* Section Souscriptions */}
               <div className="space-y-3 border-t border-gray-100 pt-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
                   2. Configuration des Volets & Souscriptions
                 </h4>
                 <p className="text-xs text-gray-500">
@@ -879,7 +880,7 @@ export default function AdminMembresPage() {
                         onChange={(e) => setSubMara({ ...subMara, actif: e.target.checked })}
                         className="rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500"
                       />
-                      <span>💰 Volet Ika-Mara (Épargne journalière)</span>
+                      <span><Icon name="wallet" className="inline h-4 w-4 align-[-0.15em]" /> Volet Ika-Mara (Épargne journalière)</span>
                     </label>
                     <span className="text-xs font-semibold text-emerald-800">
                       {subMara.actif ? "Activé" : "Désactivé"}
@@ -922,7 +923,7 @@ export default function AdminMembresPage() {
                         onChange={(e) => setSubPari({ ...subPari, actif: e.target.checked })}
                         className="rounded border-primary-300 text-primary-600 focus:ring-primary-500"
                       />
-                      <span>🔄 Volet Ika-Pari (Tontine)</span>
+                      <span><Icon name="cycle" className="inline h-4 w-4 align-[-0.15em]" /> Volet Ika-Pari (Tontine)</span>
                     </label>
                     <span className="text-xs font-semibold text-primary-800">
                       {subPari.actif ? "Activé" : "Désactivé"}
@@ -965,7 +966,7 @@ export default function AdminMembresPage() {
                         onChange={(e) => setSubDjourou({ ...subDjourou, actif: e.target.checked })}
                         className="rounded border-purple-300 text-purple-600 focus:ring-purple-500"
                       />
-                      <span>📋 Volet Ika-Djourou (Crédit)</span>
+                      <span><Icon name="credit" className="inline h-4 w-4 align-[-0.15em]" /> Volet Ika-Djourou (Crédit)</span>
                     </label>
                     <span className="text-xs font-semibold text-purple-800">
                       {subDjourou.actif ? "Activé" : "Désactivé"}

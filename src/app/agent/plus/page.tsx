@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -203,15 +204,15 @@ export default function AgentPlusPage() {
           className="flex items-center justify-between p-4 hover:bg-gray-50 transition active:bg-gray-100"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600 text-lg">
-              📝
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600 text-lg">
+              <Icon name="journal" className="inline h-5 w-5 align-[-0.15em]" />
             </span>
             <div>
               <p className="text-sm font-bold text-gray-900">Demandes</p>
               <p className="text-xs text-gray-500">Retraits d'épargne et demandes de crédit</p>
             </div>
           </div>
-          <span className="text-gray-400 text-lg">›</span>
+          <Icon name="chevronRight" className="text-gray-500" />
         </Link>
 
         {/* 2. Synchronisation (/agent/synchro) */}
@@ -220,14 +221,14 @@ export default function AgentPlusPage() {
           className="flex items-center justify-between p-4 hover:bg-gray-50 transition active:bg-gray-100"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600 text-lg">
-              🔄
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600 text-lg">
+              <Icon name="cycle" className="inline h-5 w-5 align-[-0.15em]" />
             </span>
             <div>
               <div className="flex items-center gap-2">
                 <p className="text-sm font-bold text-gray-900">Synchronisation</p>
                 {opsEnAttente > 0 && (
-                  <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.2 text-xs font-bold text-white">
+                  <span className="inline-flex items-center rounded-full bg-amber-700 px-2 py-0.5 text-xs font-bold text-white">
                     {opsEnAttente}
                   </span>
                 )}
@@ -235,11 +236,11 @@ export default function AgentPlusPage() {
               <p className="text-xs text-gray-500">
                 {opsEnAttente === 0
                   ? "Toutes les opérations sont à jour"
-                  : `${opsEnAttente} opération(s) dans l'outbox`}
+                  : `${opsEnAttente} opération(s) en attente d'envoi`}
               </p>
             </div>
           </div>
-          <span className="text-gray-400 text-lg">›</span>
+          <Icon name="chevronRight" className="text-gray-500" />
         </Link>
 
         {/* 3. Mon compte (changement de PIN avec ancien PIN) */}
@@ -248,15 +249,15 @@ export default function AgentPlusPage() {
           className="flex items-center justify-between p-4 hover:bg-gray-50 transition active:bg-gray-100"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 text-lg">
-              👤
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 text-lg">
+              <Icon name="user" className="inline h-5 w-5 align-[-0.15em]" />
             </span>
             <div>
               <p className="text-sm font-bold text-gray-900">Mon compte</p>
               <p className="text-xs text-gray-500">Profil, identité et changement de code PIN</p>
             </div>
           </div>
-          <span className="text-gray-400 text-lg">›</span>
+          <Icon name="chevronRight" className="text-gray-500" />
         </Link>
 
         {/* 4. Aide (page statique) */}
@@ -265,15 +266,15 @@ export default function AgentPlusPage() {
           className="flex items-center justify-between p-4 hover:bg-gray-50 transition active:bg-gray-100"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 text-lg">
-              📖
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 text-lg">
+              <Icon name="book" className="inline h-5 w-5 align-[-0.15em]" />
             </span>
             <div>
               <p className="text-sm font-bold text-gray-900">Aide</p>
               <p className="text-xs text-gray-500">Guide d'utilisation et règles de collecte</p>
             </div>
           </div>
-          <span className="text-gray-400 text-lg">›</span>
+          <Icon name="chevronRight" className="text-gray-500" />
         </Link>
 
         {/* 5. Déconnexion */}
@@ -283,21 +284,21 @@ export default function AgentPlusPage() {
           className="flex w-full items-center justify-between p-4 text-left hover:bg-red-50/50 transition active:bg-red-50"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600 text-lg">
-              🚪
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 text-lg">
+              <Icon name="logout" className="inline h-5 w-5 align-[-0.15em]" />
             </span>
             <div>
               <p className="text-sm font-bold text-red-700">Déconnexion</p>
               <p className="text-xs text-gray-500">Fermer la session sur cet appareil</p>
             </div>
           </div>
-          <span className="text-gray-400 text-lg">›</span>
+          <Icon name="chevronRight" className="text-gray-500" />
         </button>
       </div>
 
       {/* Bloc Informations : Version et Date de dernière synchro */}
       <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+        <h3 className="text-sm font-semibold text-gray-500">
           Informations système
         </h3>
         <div className="flex items-center justify-between text-xs">
@@ -391,13 +392,13 @@ export default function AgentPlusPage() {
 
               {pinError && (
                 <div className="rounded-lg bg-red-50 p-2 text-xs font-semibold text-red-600 border border-red-200">
-                  ⚠️ {pinError}
+                  <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {pinError}
                 </div>
               )}
 
               {pinSuccess && (
                 <div className="rounded-lg bg-emerald-50 p-2 text-xs font-semibold text-emerald-700 border border-emerald-200">
-                  ✓ {pinSuccess}
+                  <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> {pinSuccess}
                 </div>
               )}
 
@@ -405,14 +406,14 @@ export default function AgentPlusPage() {
                 <button
                   type="button"
                   onClick={() => setShowPinModal(false)}
-                  className="flex-1 rounded-xl border border-gray-300 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-100"
+                  className="flex-1 rounded-xl border border-gray-300 py-3 text-sm font-bold text-gray-700 hover:bg-gray-100"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdatingPin}
-                  className="flex-1 rounded-xl bg-primary-700 py-2.5 text-xs font-bold text-white shadow hover:bg-primary-800 disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-primary-700 py-3 text-sm font-bold text-white shadow hover:bg-primary-800 disabled:opacity-50"
                 >
                   {isUpdatingPin ? "Enregistrement..." : "Enregistrer"}
                 </button>
@@ -433,7 +434,7 @@ export default function AgentPlusPage() {
             {opsEnAttente > 0 ? (
               <div className="mt-3 rounded-xl bg-amber-50 p-3.5 border border-amber-200 text-xs text-amber-900 space-y-1.5">
                 <p className="font-bold flex items-center gap-1.5 text-amber-800">
-                  <span>⚠️</span>
+                  <span><Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /></span>
                   <span>Opérations en attente</span>
                 </p>
                 <p className="font-semibold text-amber-950">
@@ -454,7 +455,7 @@ export default function AgentPlusPage() {
               <button
                 type="button"
                 onClick={() => setShowLogoutModal(false)}
-                className="flex-1 rounded-xl border border-gray-300 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-100"
+                className="flex-1 rounded-xl border border-gray-300 py-3 text-sm font-bold text-gray-700 hover:bg-gray-100"
               >
                 Annuler
               </button>
@@ -462,7 +463,7 @@ export default function AgentPlusPage() {
                 type="button"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
-                className="flex-1 rounded-xl bg-red-600 py-2.5 text-xs font-bold text-white shadow hover:bg-red-700 disabled:opacity-50"
+                className="flex-1 rounded-xl bg-red-600 py-3 text-sm font-bold text-white shadow hover:bg-red-700 disabled:opacity-50"
               >
                 {isLoggingOut ? "Déconnexion..." : "Se déconnecter"}
               </button>

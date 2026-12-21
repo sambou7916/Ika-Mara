@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { formatDateTime } from "@/lib/utils/format";
@@ -114,7 +115,7 @@ export default function AdminAuditPage() {
           href="/admin/parametres"
           className="rounded-xl border border-gray-300 px-3 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-50"
         >
-          ⚙️ Paramètres du système →
+          <Icon name="settings" className="inline h-4 w-4 align-[-0.15em]" /> Paramètres du système →
         </Link>
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -225,15 +226,16 @@ function FicheMembreContent({ numero }: { numero: string }) {
         <div className="flex items-center gap-2">
           <Link
             href="/agent/membres"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
+            aria-label="Retour"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
           >
-            ‹
+            <Icon name="chevronLeft" />
           </Link>
           <h1 className="text-lg font-bold text-gray-900">Fiche Adhérent</h1>
         </div>
 
-        <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-          Mode hors ligne
+        <span className="whitespace-nowrap text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+          Hors ligne OK
         </span>
       </div>
 
@@ -241,7 +243,7 @@ function FicheMembreContent({ numero }: { numero: string }) {
       {toast === "demande_enregistree" && (
         <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs font-semibold text-emerald-900 shadow-sm animate-scaleIn">
           <div className="flex items-center gap-2">
-            <span className="text-base">✅</span>
+            <span className="text-base"><Icon name="check" className="inline h-5 w-5 align-[-0.15em]" /></span>
             <div className="flex-1">
               <p className="font-bold text-emerald-950">
                 Demande de {toastType === "demande_retrait" ? "retrait" : "crédit"} enregistrée !
@@ -260,15 +262,15 @@ function FicheMembreContent({ numero }: { numero: string }) {
           href={`/agent/depot?membre=${membre.numero}`}
           className="flex items-center justify-center gap-2 rounded-2xl bg-primary-700 py-3.5 px-4 font-bold text-white shadow-md shadow-primary-700/20 active:scale-95 hover:bg-primary-800 transition-all text-sm"
         >
-          <span>➕</span>
-          <span>Nouveau dépôt</span>
+          <span><Icon name="plus" className="inline h-4 w-4 align-[-0.15em]" /></span>
+          <span>Dépôt</span>
         </Link>
 
         <Link
           href={`/agent/demandes?membre=${membre.numero}`}
           className="flex items-center justify-center gap-2 rounded-2xl border border-gray-300 bg-white py-3.5 px-4 font-bold text-gray-800 shadow-sm active:scale-95 hover:bg-gray-50 transition-all text-sm"
         >
-          <span>📝</span>
+          <span><Icon name="journal" className="inline h-4 w-4 align-[-0.15em]" /></span>
           <span>Demande</span>
         </Link>
       </div>
@@ -310,17 +312,17 @@ function FicheMembreContent({ numero }: { numero: string }) {
             <span className="text-gray-500">Numéro de téléphone :</span>
             <a
               href={`tel:${membre.telephone}`}
-              className="flex items-center gap-1 font-mono font-bold text-primary-700 hover:underline"
+              className="flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-50 px-3 font-mono text-sm font-bold text-primary-700"
             >
-              <span>📞</span>
+              <span><Icon name="call" className="inline h-4 w-4 align-[-0.15em]" /></span>
               <span>{membre.telephone}</span>
             </a>
           </div>
         )}
 
         {/* Note de lecture seule */}
-        <p className="text-xs text-gray-400 border-t border-gray-100 pt-2 text-center">
-          🔒 Fiche en lecture seule. La modification de l&apos;identité ou de la
+        <p className="text-xs text-gray-500 border-t border-gray-100 pt-2 text-center">
+          <Icon name="lock" className="inline h-4 w-4 align-[-0.15em]" /> Fiche en lecture seule. La modification de l&apos;identité ou de la
           cotisation est réservée à l&apos;administrateur.
         </p>
       </div>
@@ -328,82 +330,82 @@ function FicheMembreContent({ numero }: { numero: string }) {
       {/* 4. Bloc Soldes par volet (Calculé localement : Serveur + Opérations locales non synchronisées) */}
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+          <h3 className="text-sm font-semibold text-gray-500">
             Soldes par volet
           </h3>
-          <span className="text-xs text-gray-400">
-            Serveur + local non synchronisé
+          <span className="text-xs text-gray-500">
+            Dépôts non envoyés inclus
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 gap-2">
           {/* Ika-Mara : Épargne nette */}
-          <div className="rounded-2xl border border-green-200 bg-white p-3 shadow-sm flex flex-col justify-between">
+          <div className="rounded-2xl border border-green-200 bg-white p-3.5 shadow-sm flex items-center justify-between gap-3">
             <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-green-800 uppercase">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-mara" />
+                <span className="text-sm font-bold text-mara-dark">
                   Épargne nette
                 </span>
-                <span className="h-2 w-2 rounded-full bg-mara" />
               </div>
-              <p className="text-xs text-gray-400">Ika-Mara</p>
+              <p className="text-xs text-gray-500">Ika-Mara</p>
             </div>
 
-            <div className="mt-2">
-              <p className="font-mono text-base font-bold text-green-700 tracking-tight">
+            <div className="text-right">
+              <p className="font-mono text-lg font-bold text-green-700 tracking-tight">
                 {formatMontant(soldesParVolet.mara.soldeFinal)}
               </p>
               {soldesParVolet.mara.hasPending && (
                 <span className="inline-block mt-0.5 text-xs font-bold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
-                  ⏳ non synchronisé
+                  <Icon name="clock" className="inline h-4 w-4 align-[-0.15em]" /> non synchronisé
                 </span>
               )}
             </div>
           </div>
 
           {/* Ika-Pari : Tontine cotisée */}
-          <div className="rounded-2xl border border-amber-200 bg-white p-3 shadow-sm flex flex-col justify-between">
+          <div className="rounded-2xl border border-amber-200 bg-white p-3.5 shadow-sm flex items-center justify-between gap-3">
             <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-800 uppercase">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-pari" />
+                <span className="text-sm font-bold text-pari-dark">
                   Tontine cotisée
                 </span>
-                <span className="h-2 w-2 rounded-full bg-pari" />
               </div>
-              <p className="text-xs text-gray-400">Ika-Pari</p>
+              <p className="text-xs text-gray-500">Ika-Pari</p>
             </div>
 
-            <div className="mt-2">
-              <p className="font-mono text-base font-bold text-amber-700 tracking-tight">
+            <div className="text-right">
+              <p className="font-mono text-lg font-bold text-amber-700 tracking-tight">
                 {formatMontant(soldesParVolet.pari.soldeFinal)}
               </p>
               {soldesParVolet.pari.hasPending && (
                 <span className="inline-block mt-0.5 text-xs font-bold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
-                  ⏳ non synchronisé
+                  <Icon name="clock" className="inline h-4 w-4 align-[-0.15em]" /> non synchronisé
                 </span>
               )}
             </div>
           </div>
 
           {/* Ika-Djourou : Crédit restant dû */}
-          <div className="rounded-2xl border border-red-200 bg-white p-3 shadow-sm flex flex-col justify-between">
+          <div className="rounded-2xl border border-violet-200 bg-white p-3.5 shadow-sm flex items-center justify-between gap-3">
             <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-red-800 uppercase">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-djourou" />
+                <span className="text-sm font-bold text-djourou-dark">
                   Crédit restant
                 </span>
-                <span className="h-2 w-2 rounded-full bg-djourou" />
               </div>
-              <p className="text-xs text-gray-400">Ika-Djourou</p>
+              <p className="text-xs text-gray-500">Ika-Djourou</p>
             </div>
 
-            <div className="mt-2">
-              <p className="font-mono text-base font-bold text-red-700 tracking-tight">
+            <div className="text-right">
+              <p className="font-mono text-lg font-bold text-djourou-dark tracking-tight">
                 {formatMontant(soldesParVolet.djourou.soldeFinal)}
               </p>
               {soldesParVolet.djourou.hasPending && (
                 <span className="inline-block mt-0.5 text-xs font-bold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
-                  ⏳ non synchronisé
+                  <Icon name="clock" className="inline h-4 w-4 align-[-0.15em]" /> non synchronisé
                 </span>
               )}
             </div>
@@ -413,7 +415,7 @@ function FicheMembreContent({ numero }: { numero: string }) {
 
       {/* 5. Bloc Arriérés par volet */}
       <div className="space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 px-1">
+        <h3 className="text-sm font-semibold text-gray-500 px-1">
           État des arriérés
         </h3>
 
@@ -426,7 +428,7 @@ function FicheMembreContent({ numero }: { numero: string }) {
               >
                 <div>
                   <span className="font-bold text-gray-900">{arr.libelle}</span>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-gray-500">
                     Cotisation : {formatMontant(arr.montantJour)}/jour
                   </p>
                 </div>
@@ -434,7 +436,7 @@ function FicheMembreContent({ numero }: { numero: string }) {
                 <div className="text-right">
                   {arr.isAJour ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-800 border border-emerald-200">
-                      ✓ À jour
+                      <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> À jour
                     </span>
                   ) : (
                     <div>
@@ -451,7 +453,7 @@ function FicheMembreContent({ numero }: { numero: string }) {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-4 text-center text-xs text-gray-400">
+          <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-4 text-center text-xs text-gray-500">
             Aucune souscription active enregistrée.
           </div>
         )}
@@ -460,10 +462,10 @@ function FicheMembreContent({ numero }: { numero: string }) {
       {/* 6. Bloc 10 derniers mouvements avec badge de synchronisation */}
       <div className="space-y-2 pt-1">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+          <h3 className="text-sm font-semibold text-gray-500">
             10 derniers mouvements
           </h3>
-          <span className="text-xs text-gray-400">Dépôts & retraits</span>
+          <span className="text-xs text-gray-500">Dépôts & retraits</span>
         </div>
 
         {dixDerniersMouvements.length > 0 ? (
@@ -517,7 +519,7 @@ function FicheMembreContent({ numero }: { numero: string }) {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-6 text-center text-xs text-gray-400">
+          <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-6 text-center text-xs text-gray-500">
             Aucun mouvement enregistré pour ce membre.
           </div>
         )}

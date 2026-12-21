@@ -41,6 +41,11 @@ const config: Config = {
         pari: { DEFAULT: "#d97706", light: "#fef3c7", dark: "#92400e" },
         djourou: { DEFAULT: "#7c3aed", light: "#ede9fe", dark: "#5b21b6" },
       },
+      // Textes lisibles en plein soleil : rien d'utile sous 13 px
+      fontSize: {
+        xs: ["0.8125rem", { lineHeight: "1.125rem" }],
+        sm: ["0.9375rem", { lineHeight: "1.375rem" }],
+      },
       fontFamily: {
         sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { Suspense, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -210,9 +211,10 @@ _Merci pour votre ponctualité !_`;
         <div className="flex items-center gap-2">
           <Link
             href="/agent"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
+            aria-label="Fermer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
           >
-            ✕
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </Link>
           <h1 className="text-lg font-bold text-gray-900">Reçu de dépôt</h1>
         </div>
@@ -220,10 +222,10 @@ _Merci pour votre ponctualité !_`;
         {/* Bouton Partager WhatsApp */}
         <button
           onClick={() => void handleShareWhatsApp()}
-          className="flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 active:scale-95 transition-all"
+          className="flex items-center gap-1.5 rounded-full min-h-[44px] bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 active:scale-95 transition-all"
         >
-          <span>💬</span>
-          <span>Partager WhatsApp</span>
+          <span><Icon name="share" className="inline h-4 w-4 align-[-0.15em]" /></span>
+          <span>Partager</span>
         </button>
       </div>
 
@@ -253,7 +255,7 @@ _Merci pour votre ponctualité !_`;
 
         {/* Montant principal */}
         <div className="my-4 text-center py-2 bg-slate-50/80 rounded-2xl border border-slate-100">
-          <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+          <p className="text-sm font-semibold text-gray-500">
             Montant Encaissé
           </p>
           <p className="mt-0.5 font-mono text-3xl font-bold text-primary-950">
@@ -315,7 +317,7 @@ _Merci pour votre ponctualité !_`;
               {formatMontant(soldeActuel)}
             </span>
           </div>
-          <p className="text-xs text-gray-400 mt-0.5 text-right">
+          <p className="text-xs text-gray-500 mt-0.5 text-right">
             (Solde calculé localement sur cet appareil)
           </p>
         </div>
@@ -337,7 +339,7 @@ _Merci pour votre ponctualité !_`;
 
         {/* Message réglementaire d'annulation */}
         <div className="mt-3 rounded-xl bg-gray-50 p-2.5 text-xs text-gray-500 text-center leading-tight">
-          🔒 <strong className="text-gray-700">Sécurité financière :</strong>{" "}
+          <Icon name="lock" className="inline h-4 w-4 align-[-0.15em]" /> <strong className="text-gray-700">Sécurité financière :</strong>{" "}
           Pour corriger une opération, contactez l&apos;administrateur. Aucune
           suppression directe (annulation par écriture inverse).
         </div>
@@ -351,7 +353,7 @@ _Merci pour votre ponctualité !_`;
           onClick={handlePrint}
           className="w-full flex items-center justify-center gap-2 rounded-2xl border border-gray-300 bg-white py-3 px-4 font-bold text-gray-800 shadow-sm active:scale-95 hover:bg-gray-50 text-sm"
         >
-          <span>🖨️</span>
+          <span><Icon name="printer" className="inline h-4 w-4 align-[-0.15em]" /></span>
           <span>Imprimer ticket (58 mm)</span>
         </button>
 
@@ -361,7 +363,7 @@ _Merci pour votre ponctualité !_`;
             href="/agent/depot"
             className="flex items-center justify-center gap-1.5 rounded-2xl bg-primary-700 py-3.5 px-4 font-bold text-white shadow-md active:scale-95 hover:bg-primary-800 text-sm"
           >
-            <span>➕</span>
+            <span><Icon name="plus" className="inline h-4 w-4 align-[-0.15em]" /></span>
             <span>Nouveau dépôt</span>
           </Link>
 

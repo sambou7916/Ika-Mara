@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -249,8 +250,8 @@ export default function JournalAgentPage() {
           </h1>
         </div>
 
-        <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-          Hors-ligne garanti
+        <span className="whitespace-nowrap text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+          Hors ligne OK
         </span>
       </div>
 
@@ -289,7 +290,7 @@ export default function JournalAgentPage() {
               : "text-gray-600 hover:text-gray-900"
           }`}
         >
-          Remise {isRemiseFaite ? "✓" : ""}
+          Remise {isRemiseFaite && <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" />}
         </button>
       </div>
 
@@ -301,7 +302,7 @@ export default function JournalAgentPage() {
           {/* Carte Résumé de Collecte */}
           <div className="rounded-3xl bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 p-5 text-white shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary-200">
+              <span className="text-sm font-semibold text-primary-200">
                 Total collecté aujourd&apos;hui
               </span>
               <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium backdrop-blur-sm">
@@ -314,7 +315,7 @@ export default function JournalAgentPage() {
             </p>
 
             {/* Répartition par volet */}
-            <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 text-xs">
+            <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/15 pt-3 text-xs">
               <div>
                 <span className="text-xs text-green-300 font-bold block">
                   Ika-Mara
@@ -334,7 +335,7 @@ export default function JournalAgentPage() {
               </div>
 
               <div>
-                <span className="text-xs text-red-300 font-bold block">
+                <span className="text-xs text-violet-300 font-bold block">
                   Ika-Djourou
                 </span>
                 <span className="font-mono font-bold text-white text-xs">
@@ -346,7 +347,7 @@ export default function JournalAgentPage() {
 
           {/* Liste des opérations du jour */}
           <div className="space-y-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500 px-1">
+            <h2 className="text-sm font-semibold text-gray-500 px-1">
               Journal des encaissements ({opsCount})
             </h2>
 
@@ -364,9 +365,9 @@ export default function JournalAgentPage() {
                     <Link
                       key={op.id}
                       href={`/agent/recu?id=${op.id}`}
-                      className="flex items-center justify-between p-3.5 hover:bg-gray-50 active:bg-gray-100 transition-colors"
+                      className="flex items-center justify-between gap-3 p-3.5 hover:bg-gray-50 active:bg-gray-100 transition-colors"
                     >
-                      <div className="space-y-0.5">
+                      <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-2">
                           <span className="font-mono font-bold text-primary-900">
                             N° {m?.numero || "????"}
@@ -376,20 +377,20 @@ export default function JournalAgentPage() {
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 text-xs text-gray-500">
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-gray-500">
                           <span className="capitalize font-semibold text-gray-700">
                             {libelleVolet(op.volet)}
                           </span>
-                          <span>· {heure}</span>
+                          <span className="whitespace-nowrap">· {heure}</span>
 
                           {/* Badge de synchro */}
                           {isPending ? (
-                            <span className="rounded-full bg-amber-50 px-1.5 py-0.2 text-xs font-bold text-amber-800 border border-amber-200">
-                              ⏳ en attente
+                            <span className="rounded-full bg-amber-50 whitespace-nowrap px-2 py-0.5 text-xs font-bold text-amber-800 border border-amber-200">
+                              <Icon name="clock" className="inline h-4 w-4 align-[-0.15em]" /> en attente
                             </span>
                           ) : (
-                            <span className="rounded-full bg-emerald-50 px-1.5 py-0.2 text-xs font-bold text-emerald-800 border border-emerald-200">
-                              ✓ synchro
+                            <span className="rounded-full bg-emerald-50 whitespace-nowrap px-2 py-0.5 text-xs font-bold text-emerald-800 border border-emerald-200">
+                              <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> synchro
                             </span>
                           )}
                         </div>
@@ -408,8 +409,8 @@ export default function JournalAgentPage() {
                 })}
               </div>
             ) : (
-              <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-8 text-center text-xs text-gray-400">
-                <span className="text-3xl block mb-1">📋</span>
+              <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-8 text-center text-xs text-gray-500">
+                <span className="text-3xl block mb-1"><Icon name="journal" className="inline h-9 w-9 align-[-0.15em]" /></span>
                 Aucun encaissement enregistré aujourd&apos;hui.
               </div>
             )}
@@ -423,10 +424,10 @@ export default function JournalAgentPage() {
       {activeTab === "non_visites" && (
         <div className="space-y-3">
           <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+            <h2 className="text-sm font-semibold text-gray-500">
               Membres à visiter ({nonVisitesCount})
             </h2>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-gray-500">
               Cotisation due sans versement aujourd&apos;hui
             </span>
           </div>
@@ -440,7 +441,7 @@ export default function JournalAgentPage() {
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 flex-col items-center justify-center rounded-xl bg-primary-100 text-primary-900 font-mono font-bold text-xs">
-                      <span className="text-[8px] font-bold opacity-60">N°</span>
+                      <span className="text-[11px] leading-none font-bold opacity-60">N°</span>
                       <span>{m.numero}</span>
                     </div>
 
@@ -461,7 +462,7 @@ export default function JournalAgentPage() {
                     href={`/agent/depot?membre=${m.numero}`}
                     className="flex items-center gap-1 rounded-xl bg-primary-700 px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-primary-800 active:scale-95"
                   >
-                    <span>➕</span>
+                    <span><Icon name="plus" className="inline h-4 w-4 align-[-0.15em]" /></span>
                     <span>Encaisser</span>
                   </Link>
                 </div>
@@ -469,7 +470,7 @@ export default function JournalAgentPage() {
             </div>
           ) : (
             <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-8 text-center text-xs text-emerald-800 bg-emerald-50/50">
-              <span className="text-3xl block mb-2">🎉</span>
+              <span className="text-3xl block mb-2"><Icon name="check" className="inline h-9 w-9 align-[-0.15em]" /></span>
               <p className="font-bold text-sm">Tournée terminée !</p>
               <p className="mt-1 text-gray-600">
                 Tous les adhérents cotisants de votre portefeuille ont été
@@ -489,8 +490,8 @@ export default function JournalAgentPage() {
           {data?.remiseDuJour ? (
             <div className="rounded-3xl border border-emerald-300 bg-emerald-50/80 p-5 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white text-xl shadow-md">
-                  ✓
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-700 text-white text-xl shadow-md">
+                  <Icon name="check" className="inline h-5 w-5 align-[-0.15em]" />
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-emerald-950">
@@ -544,7 +545,7 @@ export default function JournalAgentPage() {
 
               {/* Règle de verrouillage */}
               <div className="rounded-xl bg-white/70 p-3 text-xs text-gray-600 border border-emerald-200">
-                🔒 <strong>Opérations verrouillées :</strong> La remise de
+                <Icon name="lock" className="inline h-4 w-4 align-[-0.15em]" /> <strong>Opérations verrouillées :</strong> La remise de
                 collecte étant enregistrée, les écritures de cette journée sont
                 désormais figées côté agent. La confirmation officielle
                 arrivera lors de la validation par l&apos;administrateur.
@@ -568,26 +569,26 @@ export default function JournalAgentPage() {
 
               {erreurRemise && (
                 <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-xs text-red-800 font-medium">
-                  ⚠️ {erreurRemise}
+                  <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {erreurRemise}
                 </div>
               )}
 
               {succesRemise && (
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800 font-medium">
-                  ✓ {succesRemise}
+                  <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> {succesRemise}
                 </div>
               )}
 
               {/* Récapitulatif montant attendu */}
               <div className="rounded-2xl bg-slate-50 p-4 border border-slate-200">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                <span className="text-sm font-semibold text-gray-500">
                   Montant attendu (dépôts du jour)
                 </span>
                 <p className="mt-1 font-mono text-3xl font-bold text-primary-900">
                   {formatMontant(montantAttendu)}
                 </p>
                 <p className="mt-1 text-xs text-gray-500">
-                  Calculé depuis Dexie sur les {opsCount} encaissement(s) du jour.
+                  Calculé sur ce téléphone à partir des {opsCount} encaissement(s) du jour.
                 </p>
               </div>
 
@@ -596,7 +597,7 @@ export default function JournalAgentPage() {
                 <div className="flex items-center justify-between mb-1">
                   <label
                     htmlFor="montantRemis"
-                    className="block text-xs font-bold uppercase tracking-wider text-gray-600"
+                    className="block text-sm font-semibold text-gray-600"
                   >
                     Montant remis (F CFA)
                   </label>
@@ -622,7 +623,7 @@ export default function JournalAgentPage() {
                     onChange={(e) => setMontantRemisInput(e.target.value)}
                     className="w-full rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3.5 text-right font-mono text-2xl font-bold text-gray-900 focus:border-primary-600 focus:bg-white focus:outline-none"
                   />
-                  <span className="absolute left-4 top-4 text-sm font-bold text-gray-400">
+                  <span className="absolute left-4 top-4 text-sm font-bold text-gray-500">
                     F CFA
                   </span>
                 </div>
@@ -659,7 +660,7 @@ export default function JournalAgentPage() {
                 <div>
                   <label
                     htmlFor="motifEcart"
-                    className="block text-xs font-bold uppercase tracking-wider text-red-700 mb-1"
+                    className="block text-sm font-semibold text-red-700 mb-1"
                   >
                     Motif de l&apos;écart (obligatoire)
                   </label>
@@ -689,8 +690,8 @@ export default function JournalAgentPage() {
                 )}
               </button>
 
-              <p className="text-xs text-gray-400 text-center leading-tight">
-                🔒 Dès validation, la collecte du jour sera transmise à la caisse
+              <p className="text-xs text-gray-500 text-center leading-tight">
+                <Icon name="lock" className="inline h-4 w-4 align-[-0.15em]" /> Dès validation, la collecte du jour sera transmise à la caisse
                 et les opérations seront verrouillées côté agent.
               </p>
             </form>

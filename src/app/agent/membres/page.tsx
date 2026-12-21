@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -193,7 +194,7 @@ export default function ListeMembresPage() {
             Membres
           </h1>
           <p className="text-xs text-gray-500 font-medium">
-            {countTotal} membre{countTotal > 1 ? "s" : ""} dans votre portefeuille
+            {countTotal} membre{countTotal > 1 ? "s" : ""} 
             {countImpayes > 0 && (
               <span className="text-amber-700 ml-1 font-semibold">
                 · {countImpayes} impayé{countImpayes > 1 ? "s" : ""}
@@ -204,9 +205,9 @@ export default function ListeMembresPage() {
 
         <Link
           href="/agent/depot"
-          className="flex items-center gap-1.5 rounded-full bg-primary-700 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-primary-800 active:scale-95"
+          className="flex items-center gap-1.5 rounded-full bg-primary-700 min-h-[44px] px-4 text-sm font-bold text-white shadow-sm hover:bg-primary-800 active:scale-95"
         >
-          <span>➕</span>
+          <span><Icon name="plus" className="inline h-4 w-4 align-[-0.15em]" /></span>
           <span>Dépôt</span>
         </Link>
       </div>
@@ -214,30 +215,30 @@ export default function ListeMembresPage() {
       {/* Barre de recherche instantanée */}
       <div className="relative">
         <input
-          type="text"
+          type="search"
+          aria-label="Rechercher un membre par numéro ou par nom"
           value={recherche}
           onChange={(e) => {
             setRecherche(e.target.value);
             setVisibleCount(40);
           }}
-          placeholder="Rechercher numéro (ex: 0042) ou nom…"
-          className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm font-medium text-gray-900 placeholder:text-gray-400 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100"
+          placeholder="Numéro ou nom du membre"
+          className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-11 pr-12 text-base [&::-webkit-search-cancel-button]:hidden font-medium text-gray-900 placeholder:text-gray-500 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100"
         />
-        <span className="absolute left-3.5 top-3.5 text-gray-400 text-sm">
-          🔍
-        </span>
+        <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
         {recherche.length > 0 && (
           <button
             onClick={() => setRecherche("")}
-            className="absolute right-3.5 top-3.5 flex h-5 w-5 items-center justify-center rounded-full bg-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-300"
+            aria-label="Effacer la recherche"
+            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
           >
-            ✕
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </button>
         )}
       </div>
 
       {/* Filtres Chips défilables horizontalement */}
-      <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar text-xs">
         <Chip
           label={`Tous (${countTotal})`}
           active={filter === "tous"}
@@ -291,7 +292,7 @@ export default function ListeMembresPage() {
 
                 {/* Nom, Prénom, Quartier */}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-gray-900 leading-tight">
+                  <p className="truncate text-base font-bold text-gray-900 leading-tight">
                     {m.prenom} {m.nom}
                   </p>
                   <p className="truncate text-xs text-gray-500 mt-0.5">
@@ -313,7 +314,7 @@ export default function ListeMembresPage() {
                 ) : (
                   <div className="text-right">
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-900 border border-amber-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                       {m.joursRetardMax} j retard
                     </span>
                     <p className="font-mono text-xs font-bold text-amber-700 mt-0.5">
@@ -339,10 +340,10 @@ export default function ListeMembresPage() {
           )}
         </div>
       ) : (
-        <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-8 text-center text-xs text-gray-400">
-          <span className="text-3xl block mb-2">🔍</span>
+        <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-8 text-center text-xs text-gray-500">
+          <span className="text-3xl block mb-2"><Icon name="search" className="inline h-9 w-9 align-[-0.15em]" /></span>
           <p className="font-bold text-gray-600">Aucun membre trouvé</p>
-          <p className="mt-1 text-gray-400">
+          <p className="mt-1 text-gray-500">
             {recherche.length > 0
               ? `Aucun résultat pour « ${recherche} »`
               : "Aucun membre ne correspond à ce filtre."}
@@ -351,8 +352,8 @@ export default function ListeMembresPage() {
       )}
 
       {/* Note d'administration */}
-      <p className="text-center text-xs text-gray-400 pt-2 pb-1">
-        🔒 L&apos;ajout et la suppression de membres sont réservés à l&apos;administrateur.
+      <p className="text-center text-xs text-gray-500 pt-2 pb-1">
+        <Icon name="lock" className="inline h-4 w-4 align-[-0.15em]" /> L&apos;ajout et la suppression de membres sont réservés à l&apos;administrateur.
       </p>
     </div>
   );
@@ -373,9 +374,9 @@ function Chip({
 }) {
   let activeStyle = "bg-primary-700 text-white shadow-sm";
   if (color === "mara") {
-    activeStyle = "bg-mara text-white shadow-sm";
+    activeStyle = "bg-mara-dark text-white shadow-sm";
   } else if (color === "pari") {
-    activeStyle = "bg-pari text-white shadow-sm";
+    activeStyle = "bg-pari-dark text-white shadow-sm";
   } else if (color === "djourou") {
     activeStyle = "bg-djourou text-white shadow-sm";
   }
@@ -384,7 +385,8 @@ function Chip({
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-all active:scale-95 border ${
+      aria-pressed={active}
+      className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-all active:scale-95 border ${
         active
           ? `${activeStyle} border-transparent`
           : alertBadge

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { formatMontant, formatDate, formatDateTime } from "@/lib/utils/format";
@@ -354,13 +355,13 @@ export default function AdminCaissePage() {
         <div
           className={`flex items-center justify-between rounded-xl p-4 text-sm font-medium shadow-lg transition-all ${
             notification.type === "ok"
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-700 text-white"
               : "bg-rose-600 text-white"
           }`}
         >
           <span>{notification.msg}</span>
-          <button onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
-            ✕
+          <button aria-label="Fermer" onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </button>
         </div>
       )}
@@ -392,7 +393,7 @@ export default function AdminCaissePage() {
             }}
             className="rounded-xl border border-primary-300 bg-primary-50 px-3.5 py-2 text-xs font-bold text-primary-800 hover:bg-primary-100"
           >
-            🔄 Transfert Caisse ↔ Banque
+            <Icon name="cycle" className="inline h-4 w-4 align-[-0.15em]" /> Transfert Caisse ↔ Banque
           </button>
         </div>
       </div>
@@ -400,7 +401,7 @@ export default function AdminCaissePage() {
       {/* Cartes de trésorerie (Calculées par vues SQL) */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Solde Caisse Espèces
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-primary-700 sm:text-2xl">
@@ -410,7 +411,7 @@ export default function AdminCaissePage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Solde Compte Bancaire
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-primary-900 sm:text-2xl">
@@ -430,7 +431,7 @@ export default function AdminCaissePage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Remises à valider
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-amber-600 sm:text-2xl">
@@ -613,7 +614,7 @@ export default function AdminCaissePage() {
               onClick={handleExportExcel}
               className="inline-flex items-center gap-1.5 rounded-xl border border-primary-300 bg-primary-50 px-3 py-2 text-xs font-bold text-primary-800 hover:bg-primary-100"
             >
-              <span>📥 Exporter Excel (.csv)</span>
+              <span><Icon name="download" className="inline h-4 w-4 align-[-0.15em]" /> Exporter Excel (.csv)</span>
             </button>
           </div>
         </div>
@@ -1007,7 +1008,7 @@ export default function AdminCaissePage() {
                     onClick={() => setManualType("entree")}
                     className={`flex-1 rounded-xl py-2 text-xs font-bold ${
                       manualType === "entree"
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-emerald-700 text-white"
                         : "border border-gray-300 bg-white text-gray-700"
                     }`}
                   >

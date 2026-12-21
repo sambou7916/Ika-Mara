@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -148,10 +149,10 @@ export default function AdminAgentDetailPage({
         <div className="flex items-center gap-3">
           <Link
             href="/admin/agents"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95 shrink-0"
             aria-label="Retour à la liste"
           >
-            ‹
+            <Icon name="chevronLeft" />
           </Link>
           <div>
             <h1 className="text-xl font-bold text-gray-950 sm:text-2xl">
@@ -196,12 +197,12 @@ export default function AdminAgentDetailPage({
 
       {error && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-semibold text-red-700">
-          ⚠️ {error}
+          <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {error}
         </div>
       )}
 
       {loading && !agent ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-12 text-center text-xs text-gray-400">
+        <div className="rounded-2xl border border-gray-200 bg-white p-12 text-center text-xs text-gray-500">
           Chargement de la fiche agent…
         </div>
       ) : agent ? (
@@ -218,7 +219,7 @@ export default function AdminAgentDetailPage({
                   <p className="text-xs text-gray-500 font-mono">
                     ID : {agent.identifiant} · Tél : {agent.telephone || "Sans téléphone"}
                   </p>
-                  <p className="mt-1 text-xs text-gray-400">
+                  <p className="mt-1 text-xs text-gray-500">
                     Créé le {formatDate(agent.cree_le)}
                   </p>
                 </div>
@@ -227,7 +228,7 @@ export default function AdminAgentDetailPage({
               {/* Détails Appareil et Synchro */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-gray-100 pt-3 text-xs">
                 <div>
-                  <span className="text-xs text-gray-400">Appareil lié (Device ID)</span>
+                  <span className="text-xs text-gray-500">Appareil lié (Device ID)</span>
                   <p className="font-mono text-gray-800 truncate" title={agent.device_id || "Aucun appareil lié"}>
                     {agent.device_id === "revoque" ? (
                       <span className="font-sans font-semibold text-amber-700">
@@ -241,7 +242,7 @@ export default function AdminAgentDetailPage({
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-gray-400">Dernière synchronisation</span>
+                  <span className="text-xs text-gray-500">Dernière synchronisation</span>
                   <p className="font-medium text-gray-800">
                     {agent.derniere_synchro_le ? formatDateTime(agent.derniere_synchro_le) : "Jamais synchronisé"}
                   </p>
@@ -251,7 +252,7 @@ export default function AdminAgentDetailPage({
 
             {/* Carte Actions Sécurité */}
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
                 Actions de sécurité
               </h3>
 
@@ -264,7 +265,8 @@ export default function AdminAgentDetailPage({
                     : "border-red-300 bg-red-50 text-red-800 hover:bg-red-100"
                 }`}
               >
-                {agent.statut === "suspendu" ? "✓ Réactiver l'agent" : "🚫 Suspendre l'agent"}
+                <Icon name={agent.statut === "suspendu" ? "check" : "ban"} className="inline h-4 w-4 align-[-0.15em]" />{" "}
+                {agent.statut === "suspendu" ? "Réactiver l'agent" : "Suspendre l'agent"}
               </button>
 
               {/* Révoquer Appareil */}
@@ -276,7 +278,7 @@ export default function AdminAgentDetailPage({
                 }}
                 className="w-full py-2 px-3 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition"
               >
-                📱 Révoquer l'appareil
+                <Icon name="phone" className="inline h-4 w-4 align-[-0.15em]" /> Révoquer l'appareil
               </button>
 
               {/* Réinitialiser PIN */}
@@ -284,7 +286,7 @@ export default function AdminAgentDetailPage({
                 onClick={() => setShowResetPinModal(true)}
                 className="w-full py-2 px-3 rounded-xl text-xs font-bold border border-primary-300 bg-primary-50 text-primary-900 hover:bg-primary-100 transition"
               >
-                🔑 Réinitialiser le code PIN
+                <Icon name="key" className="inline h-4 w-4 align-[-0.15em]" /> Réinitialiser le code PIN
               </button>
             </div>
           </div>
@@ -292,7 +294,7 @@ export default function AdminAgentDetailPage({
           {/* Bloc 2 : Performance du Mois */}
           {performance && (
             <div className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
                 Performance du Mois en cours
               </h3>
 
@@ -369,9 +371,9 @@ export default function AdminAgentDetailPage({
               {selectedMembres.length > 0 && (
                 <button
                   onClick={() => setShowReaffectModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-bold text-white shadow hover:bg-amber-700"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-3 py-1.5 text-xs font-bold text-white shadow hover:bg-amber-800"
                 >
-                  <span>🔄</span>
+                  <span><Icon name="cycle" className="inline h-4 w-4 align-[-0.15em]" /></span>
                   <span>Réaffecter ({selectedMembres.length})</span>
                 </button>
               )}
@@ -441,7 +443,7 @@ export default function AdminAgentDetailPage({
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={7} className="p-6 text-center text-gray-400">
+                      <td colSpan={7} className="p-6 text-center text-gray-500">
                         Aucun membre rattaché à cet agent.
                       </td>
                     </tr>
@@ -495,7 +497,7 @@ export default function AdminAgentDetailPage({
                 <button
                   type="submit"
                   disabled={isReaffecting || !targetAgentId}
-                  className="flex-1 rounded-xl bg-amber-600 py-2.5 text-xs font-bold text-white shadow hover:bg-amber-700 disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-amber-700 py-2.5 text-xs font-bold text-white shadow hover:bg-amber-800 disabled:opacity-50"
                 >
                   {isReaffecting ? "Transfert…" : "Confirmer le transfert"}
                 </button>

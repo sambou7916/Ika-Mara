@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db/dexie";
-import { formatMontant } from "@/lib/utils/format";
+import Icon from "@/components/ui/Icon";
+import { formatMontant, libelleVolet } from "@/lib/utils/format";
+
+const VOLETS = [
+  { cle: "mara", nom: "Ika-Mara", detail: "Épargne", fond: "bg-mara", texte: "text-mara-dark" },
+  { cle: "pari", nom: "Ika-Pari", detail: "Tontine", fond: "bg-pari", texte: "text-pari-dark" },
+  { cle: "djourou", nom: "Ika-Djourou", detail: "Crédit", fond: "bg-djourou", texte: "text-djourou-dark" },
+] as const;
 
 export default function AgentHomePage() {
   // Récupération et calculs en temps réel depuis Dexie
@@ -79,6 +86,7 @@ export default function AgentHomePage() {
     const dernieresOps = [...ops]
       .sort((a, b) => b.cree_le.localeCompare(a.cree_le))
       .slice(0, 4);
+    const membresOps = await db.membres.bulkGet(dernieresOps.map((op) => op.membre_id));
 
     return {
       agentNom: agent?.nom || "Agent de terrain",
@@ -93,7 +101,12 @@ export default function AgentHomePage() {
         pari: totalPari,
         djourou: totalDjourou,
       },
-      dernieresOps,
+      dernieresOps: dernieresOps.map((op, i) => ({
+        ...op,
+        nomMembre: membresOps[i]
+          ? `${membresOps[i]?.prenom} ${membresOps[i]?.nom}`
+          : "Membre inconnu",
+      })),
     };
   }, []);
 
@@ -110,219 +123,144 @@ export default function AgentHomePage() {
   const repartition = data?.repartition ?? { mara: 0, pari: 0, djourou: 0 };
 
   return (
-    <div className="space-y-4">
-      {/* 1. Salutation et Date */}
-      <div className="flex items-center justify-between pt-1">
-        <div>
-          <p className="text-xs font-semibold capitalize text-primary-700">
-            {todayFormatted}
-          </p>
-          <h1 className="text-xl font-bold text-gray-900 tracking-tight">
-            Bonjour, {data?.agentNom ? data.agentNom.split(" ")[0] : "Agent"} 👋
+    <div className="space-y-5">
+      {/* 1. Salutation et date */}
+      <div className="flex items-center justify-between gap-3 pt-1">
+        <div className="min-w-0">
+          <h1 className="truncate text-2xl font-bold text-gray-900">
+            Bonjour, {data?.agentNom ? data.agentNom.split(" ")[0] : "Agent"}
           </h1>
+          <p className="text-sm text-gray-600 first-letter:uppercase">{todayFormatted}</p>
         </div>
-        <span className="inline-flex items-center rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-bold text-primary-800">
+        <span className="shrink-0 rounded-full bg-primary-100 px-3 py-1 text-sm font-bold text-primary-800">
           {data?.agentIdentifiant || "AGT"}
         </span>
       </div>
 
-      {/* 2. Boutons d'action rapide */}
-      <div className="grid grid-cols-2 gap-3 pt-1">
+      {/* 2. Total collecté aujourd'hui : l'information principale */}
+      <section className="rounded-3xl bg-primary-900 p-5 text-white shadow-card-hover">
+        <h2 className="text-sm font-medium text-primary-100">Total collecté aujourd&apos;hui</h2>
+        <p className="mt-1 font-mono text-4xl font-bold leading-tight">{formatMontant(total)}</p>
+        <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-white/15 pt-3">
+          <Chiffre libelle="Dépôts" valeur={data?.totalOpsAujourdhui ?? 0} />
+          <Chiffre libelle="Servis" valeur={membresServis} />
+          <Chiffre libelle="Mes membres" valeur={data?.totalMembres ?? 0} />
+        </dl>
+      </section>
+
+      {/* 3. Actions rapides */}
+      <div className="grid grid-cols-2 gap-3">
         <Link
           href="/agent/depot"
-          className="flex items-center justify-center gap-2 rounded-2xl bg-primary-700 py-3.5 px-4 font-bold text-white shadow-md shadow-primary-700/20 transition-transform active:scale-[0.98] hover:bg-primary-800"
+          className="flex min-h-[56px] items-center justify-center gap-2 rounded-2xl bg-accent-400 px-3 text-base font-bold text-primary-950 shadow-cta transition-transform active:scale-[0.98]"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-sm">
-            ➕
-          </span>
-          <span className="text-sm">Nouveau dépôt</span>
+          <Icon name="plus" strokeWidth={2.5} />
+          Dépôt
         </Link>
-
         <Link
           href="/agent/membres"
-          className="flex items-center justify-center gap-2 rounded-2xl border border-gray-300 bg-white py-3.5 px-4 font-bold text-gray-700 shadow-sm transition-transform active:scale-[0.98] hover:bg-gray-50 hover:text-gray-900"
+          className="flex min-h-[56px] items-center justify-center gap-2 rounded-2xl border border-gray-300 bg-white px-3 text-base font-bold text-gray-800 transition-transform active:scale-[0.98]"
         >
-          <span className="text-base">🔍</span>
-          <span className="text-sm">Rechercher membre</span>
+          <Icon name="search" />
+          Chercher
         </Link>
       </div>
 
-      {/* 3. Carte principale : Total collecté aujourd'hui */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 p-5 text-white shadow-xl">
-        <div className="relative z-10">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary-200">
-              Total collecté aujourd&apos;hui
-            </span>
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium backdrop-blur-sm">
-              {data?.totalOpsAujourdhui ?? 0} opération{(data?.totalOpsAujourdhui ?? 0) > 1 ? "s" : ""}
-            </span>
-          </div>
-
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-4xl">
-              {formatMontant(total)}
-            </span>
-          </div>
-
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
-            <div className="flex items-center gap-1.5 text-primary-200">
-              <span>👥</span>
-              <span>
-                <strong className="text-white font-bold">{membresServis}</strong>{" "}
-                membre{membresServis > 1 ? "s" : ""} servi{membresServis > 1 ? "s" : ""}
-              </span>
-            </div>
-
-            <div className="text-primary-300">
-              Portefeuille :{" "}
-              <strong className="text-white">{data?.totalMembres ?? 0}</strong>
-            </div>
-          </div>
-        </div>
-
-        {/* Effet décoratif d'arrière-plan */}
-        <div className="absolute -right-6 -bottom-6 h-32 w-32 rounded-full bg-primary-600/20 blur-2xl pointer-events-none" />
-      </div>
-
-      {/* 4. Carte d'état de synchronisation / Outbox */}
+      {/* 4. État de synchronisation */}
       <Link
         href="/agent/synchro"
-        className={`flex items-center justify-between rounded-2xl p-4 transition-all shadow-sm active:scale-[0.99] border ${
+        className={`flex min-h-[56px] items-center gap-3 rounded-2xl border p-3.5 transition-transform active:scale-[0.99] ${
           pendingCount > 0
-            ? "border-amber-300 bg-amber-50 hover:bg-amber-100/70"
-            : "border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/60"
+            ? "border-amber-300 bg-amber-50 text-amber-900"
+            : "border-emerald-200 bg-emerald-50 text-emerald-900"
         }`}
       >
-        <div className="flex items-center gap-3">
-          <div
-            className={`flex h-10 w-10 items-center justify-center rounded-xl text-lg ${
-              pendingCount > 0
-                ? "bg-amber-200 text-amber-900"
-                : "bg-emerald-200 text-emerald-900"
-            }`}
-          >
-            {pendingCount > 0 ? "⏳" : "✓"}
-          </div>
-          <div>
-            <p className="text-xs font-bold text-gray-900">
-              {pendingCount > 0
-                ? `${pendingCount} opération${pendingCount > 1 ? "s" : ""} en attente de synchro`
-                : "Toutes les écritures sont synchronisées"}
-            </p>
-            <p className="text-xs text-gray-500">
-              {pendingCount > 0
-                ? "Toucher pour synchroniser maintenant"
-                : "Serveur à jour avec vos encaissements"}
-            </p>
-          </div>
+        <Icon name={pendingCount > 0 ? "clock" : "check"} className="h-6 w-6" strokeWidth={2} />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold">
+            {pendingCount > 0
+              ? `${pendingCount} dépôt${pendingCount > 1 ? "s" : ""} ou demande${pendingCount > 1 ? "s" : ""} à envoyer`
+              : "Tout est envoyé au serveur"}
+          </p>
+          {pendingCount > 0 && <p className="text-xs">Toucher pour envoyer maintenant</p>}
         </div>
-
-        <span className="text-gray-400 text-lg">›</span>
+        <Icon name="chevronRight" />
       </Link>
 
-      {/* 5. Répartition par volet (Ika-Mara, Ika-Pari, Ika-Djourou) */}
-      <div className="space-y-2">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500 px-1">
-          Collecte du jour par volet
-        </h2>
+      {/* 5. Répartition par volet : une ligne par volet, montant jamais coupé */}
+      <section className="space-y-2">
+        <h2 className="text-base font-bold text-gray-900">Par volet</h2>
+        <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white px-4">
+          {VOLETS.map((v) => {
+            const montant = repartition[v.cle];
+            const part = total > 0 ? Math.round((montant / total) * 100) : 0;
+            return (
+              <li key={v.cle} className="py-3">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="text-sm">
+                    <span className={`font-bold ${v.texte}`}>{v.nom}</span>{" "}
+                    <span className="text-gray-600">{v.detail}</span>
+                  </p>
+                  <p className="whitespace-nowrap font-mono text-base font-bold text-gray-900">
+                    {formatMontant(montant)}
+                  </p>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100" aria-hidden="true">
+                  <div className={`h-full rounded-full ${v.fond}`} style={{ width: `${part}%` }} />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
-        <div className="grid grid-cols-3 gap-2">
-          {/* Ika-Mara */}
-          <div className="rounded-2xl border border-green-200 bg-white p-3 shadow-sm">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-mara" />
-              <span className="text-xs font-bold text-green-900 truncate">
-                Ika-Mara
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-gray-500">Épargne</p>
-            <p className="mt-1 font-mono text-sm font-bold text-green-700 truncate">
-              {formatMontant(repartition.mara)}
-            </p>
-          </div>
-
-          {/* Ika-Pari */}
-          <div className="rounded-2xl border border-amber-200 bg-white p-3 shadow-sm">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-pari" />
-              <span className="text-xs font-bold text-amber-900 truncate">
-                Ika-Pari
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-gray-500">Tontine</p>
-            <p className="mt-1 font-mono text-sm font-bold text-amber-700 truncate">
-              {formatMontant(repartition.pari)}
-            </p>
-          </div>
-
-          {/* Ika-Djourou */}
-          <div className="rounded-2xl border border-red-200 bg-white p-3 shadow-sm">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-djourou" />
-              <span className="text-xs font-bold text-red-900 truncate">
-                Ika-Djourou
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-gray-500">Crédit</p>
-            <p className="mt-1 font-mono text-sm font-bold text-red-700 truncate">
-              {formatMontant(repartition.djourou)}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* 6. Aperçu des dernières écritures locales */}
+      {/* 6. Derniers mouvements, avec le nom du membre */}
       {data?.dernieresOps && data.dernieresOps.length > 0 && (
-        <div className="pt-1 space-y-2">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">
-              Derniers dépôts aujourd&apos;hui
-            </h2>
+        <section>
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-gray-900">Derniers mouvements</h2>
             <Link
               href="/agent/journal"
-              className="text-xs font-semibold text-primary-700 hover:underline"
+              className="-mr-2 flex min-h-[44px] items-center px-2 text-sm font-semibold text-primary-700"
             >
               Voir tout
             </Link>
           </div>
 
-          <div className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+          <ul className="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200 bg-white">
             {data.dernieresOps.map((op) => (
-              <div
-                key={op.id}
-                className="flex items-center justify-between p-3 text-xs hover:bg-gray-50"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`inline-block h-2 w-2 rounded-full ${
-                      op.volet === "mara"
-                        ? "bg-mara"
-                        : op.volet === "pari"
-                        ? "bg-pari"
-                        : "bg-djourou"
-                    }`}
-                  />
-                  <div>
-                    <span className="font-semibold text-gray-900 capitalize">
-                      {op.volet}
-                    </span>
-                    <span className="text-gray-400 ml-1.5">
-                      {op.jours_couverts > 1
-                        ? `(${op.jours_couverts} j)`
-                        : ""}
-                    </span>
+              <li key={op.id}>
+                <Link
+                  href={`/agent/recu?id=${op.id}`}
+                  className="flex min-h-[60px] items-center justify-between gap-3 px-4 py-2.5 active:bg-gray-50"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-gray-900">{op.nomMembre}</p>
+                    <p className="text-xs text-gray-600">
+                      {libelleVolet(op.volet)}
+                      {op.jours_couverts > 1 ? ` · ${op.jours_couverts} jours` : ""}
+                      {op.statut === "annulee" ? " · annulé" : ""}
+                    </p>
                   </div>
-                </div>
-
-                <div className="text-right font-mono font-bold text-gray-900">
-                  +{formatMontant(op.montant)}
-                </div>
-              </div>
+                  <p className="whitespace-nowrap font-mono text-sm font-bold text-gray-900">
+                    {op.type === "retrait" ? "−" : "+"}
+                    {formatMontant(op.montant)}
+                  </p>
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
       )}
+    </div>
+  );
+}
+
+function Chiffre({ libelle, valeur }: { libelle: string; valeur: number }) {
+  return (
+    <div className="flex flex-col-reverse">
+      <dt className="text-xs text-primary-100">{libelle}</dt>
+      <dd className="font-mono text-lg font-bold">{valeur}</dd>
     </div>
   );
 }

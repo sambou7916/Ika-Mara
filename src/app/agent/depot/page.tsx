@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, useMemo, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -284,21 +285,22 @@ function NouveauDepotContent() {
         <div className="flex items-center gap-2">
           <Link
             href="/agent"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
+            aria-label="Retour"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
           >
-            ‹
+            <Icon name="chevronLeft" />
           </Link>
           <h1 className="text-lg font-bold text-gray-900">Nouveau dépôt</h1>
         </div>
 
-        <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-          ⚡ Hors-ligne garanti
+        <span className="whitespace-nowrap text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+          Hors ligne OK
         </span>
       </div>
 
       {erreur && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-800">
-          ⚠️ {erreur}
+        <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800">
+          <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {erreur}
         </div>
       )}
 
@@ -307,7 +309,7 @@ function NouveauDepotContent() {
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
           <label
             htmlFor="numero"
-            className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5"
+            className="block text-sm font-semibold text-gray-600 mb-1.5"
           >
             Numéro d&apos;adhérent (4 chiffres)
           </label>
@@ -323,11 +325,15 @@ function NouveauDepotContent() {
               onChange={(e) => setNumero(e.target.value.replace(/\D/g, ""))}
               placeholder="0001"
               autoFocus
-              className="w-full rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-center font-mono text-2xl font-bold tracking-widest text-primary-950 placeholder:font-normal placeholder:tracking-normal placeholder:text-gray-300 focus:border-primary-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100"
+              className="w-full rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-center font-mono text-2xl font-bold tracking-widest text-primary-950 placeholder:font-normal placeholder:tracking-normal placeholder:text-gray-500 focus:border-primary-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100"
             />
             {numero.length === 4 && (
-              <span className="absolute right-3.5 top-3.5 text-base">
-                {membre ? "✅" : "❌"}
+              <span
+                className={`absolute right-3.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white ${
+                  membre ? "bg-emerald-700" : "bg-red-600"
+                }`}
+              >
+                <Icon name={membre ? "check" : "close"} className="h-4 w-4" strokeWidth={2.5} />
               </span>
             )}
           </div>
@@ -361,7 +367,7 @@ function NouveauDepotContent() {
 
                   {membre.statut !== "actif" && (
                     <p className="mt-1 text-xs font-semibold text-red-600">
-                      ⛔ Ce membre est actuellement inactif. Tout encaissement
+                      <Icon name="ban" className="inline h-4 w-4 align-[-0.15em]" /> Ce membre est actuellement inactif. Tout encaissement
                       est bloqué.
                     </p>
                   )}
@@ -381,7 +387,7 @@ function NouveauDepotContent() {
         {membre && membre.statut === "actif" && (
           <>
             <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3">
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-600">
+              <label className="block text-sm font-semibold text-gray-600">
                 Volet de cotisation
               </label>
 
@@ -394,23 +400,24 @@ function NouveauDepotContent() {
                         ? "border-green-600 text-green-700 bg-green-50/50"
                         : sub.volet === "pari"
                         ? "border-amber-600 text-amber-700 bg-amber-50/50"
-                        : "border-red-600 text-red-700 bg-red-50/50";
+                        : "border-djourou text-djourou-dark bg-djourou-light/60";
 
                     return (
                       <button
                         key={sub.id}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => handleSelectVolet(sub.volet)}
-                        className={`flex flex-col items-center justify-center rounded-xl p-2.5 text-center transition-all border ${
+                        className={`flex flex-col items-center justify-center min-h-[56px] rounded-xl px-1 py-2.5 text-center transition-all border ${
                           isSelected
                             ? `${colorBorder} ring-2 ring-primary-500/30 font-bold`
                             : "border-gray-200 text-gray-600 hover:bg-gray-50"
                         }`}
                       >
-                        <span className="text-xs capitalize font-bold">
-                          {sub.volet}
+                        <span className="whitespace-nowrap text-xs capitalize font-bold">
+                          Ika-{sub.volet}
                         </span>
-                        <span className="text-xs text-gray-500 font-mono mt-0.5">
+                        <span className="text-xs text-gray-600 font-mono mt-0.5">
                           {formatMontant(sub.montant_jour)}/j
                         </span>
                       </button>
@@ -433,7 +440,7 @@ function NouveauDepotContent() {
                   }`}
                 >
                   <div className="flex items-center gap-1.5">
-                    <span>{arrieres.joursEnRetard > 0 ? "⚠️" : "✓"}</span>
+                    <Icon name={arrieres.joursEnRetard > 0 ? "alert" : "check"} />
                     <span>
                       {arrieres.joursEnRetard > 0
                         ? `${arrieres.joursEnRetard} jour${
@@ -459,12 +466,12 @@ function NouveauDepotContent() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="montant"
-                  className="block text-xs font-bold uppercase tracking-wider text-gray-600"
+                  className="block text-sm font-semibold text-gray-600"
                 >
                   Montant versé (F CFA)
                 </label>
                 {joursCouverts > 1 && (
-                  <span className="rounded-full bg-primary-100 px-2 py-0.5 text-xs font-bold text-primary-800 animate-pulse">
+                  <span className="rounded-full bg-primary-100 px-2 py-0.5 text-xs font-bold text-primary-800">
                     Couvre {joursCouverts} jours
                   </span>
                 )}
@@ -480,18 +487,18 @@ function NouveauDepotContent() {
                   placeholder="1 000"
                   className="w-full rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3.5 text-right font-mono text-2xl font-bold text-gray-900 focus:border-primary-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100"
                 />
-                <span className="absolute left-4 top-4 text-sm font-bold text-gray-400">
+                <span className="absolute left-4 top-4 text-sm font-bold text-gray-500">
                   F CFA
                 </span>
               </div>
 
               {/* Raccourcis faciles au pouce */}
               {currentSouscription && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setMontant(currentSouscription.montant_jour)}
-                    className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-200 active:scale-95"
+                    className="min-w-[44px] rounded-lg bg-gray-100 px-3 text-sm font-semibold text-gray-700 hover:bg-gray-200 active:scale-95"
                   >
                     1 j ({formatMontant(currentSouscription.montant_jour)})
                   </button>
@@ -500,7 +507,7 @@ function NouveauDepotContent() {
                     onClick={() =>
                       setMontant(currentSouscription.montant_jour * 2)
                     }
-                    className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-200 active:scale-95"
+                    className="min-w-[44px] rounded-lg bg-gray-100 px-3 text-sm font-semibold text-gray-700 hover:bg-gray-200 active:scale-95"
                   >
                     2 j ({formatMontant(currentSouscription.montant_jour * 2)})
                   </button>
@@ -509,7 +516,7 @@ function NouveauDepotContent() {
                     onClick={() =>
                       setMontant(currentSouscription.montant_jour * 5)
                     }
-                    className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-200 active:scale-95"
+                    className="min-w-[44px] rounded-lg bg-gray-100 px-3 text-sm font-semibold text-gray-700 hover:bg-gray-200 active:scale-95"
                   >
                     5 j
                   </button>
@@ -517,7 +524,7 @@ function NouveauDepotContent() {
                     <button
                       type="button"
                       onClick={() => setMontant(arrieres.montantDu)}
-                      className="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 hover:bg-amber-200 active:scale-95"
+                      className="rounded-lg bg-amber-100 px-3 text-sm font-bold text-amber-800 hover:bg-amber-200 active:scale-95"
                     >
                       Régler arriérés ({formatMontant(arrieres.montantDu)})
                     </button>
@@ -529,7 +536,7 @@ function NouveauDepotContent() {
               <div className="pt-2 border-t border-gray-100">
                 <label
                   htmlFor="dateOperation"
-                  className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1"
+                  className="block text-sm font-semibold text-gray-500 mb-1"
                 >
                   Date de l&apos;opération
                 </label>
@@ -585,13 +592,13 @@ function NouveauDepotContent() {
 
       {/* Modal d'avertissement de double enregistrement (< 60 secondes) */}
       {showDuplicateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+        <div role="alertdialog" aria-modal="true" aria-labelledby="titre-doublon" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
           <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl text-gray-900 animate-scaleIn">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl text-amber-600 mb-3">
-              ⚠️
+              <Icon name="alert" className="inline h-5 w-5 align-[-0.15em]" />
             </div>
 
-            <h3 className="text-base font-bold text-gray-900">
+            <h3 id="titre-doublon" className="text-base font-bold text-gray-900">
               Dépôt identique récent détecté
             </h3>
 
@@ -615,7 +622,7 @@ function NouveauDepotContent() {
               <button
                 type="button"
                 onClick={() => setShowDuplicateModal(false)}
-                className="flex-1 rounded-xl border border-gray-300 bg-white py-3 text-xs font-bold text-gray-700 hover:bg-gray-50 active:scale-95"
+                className="flex-1 rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-gray-700 hover:bg-gray-50 active:scale-95"
               >
                 Annuler
               </button>
@@ -626,7 +633,7 @@ function NouveauDepotContent() {
                   setShowDuplicateModal(false);
                   void handleSubmit(undefined, true);
                 }}
-                className="flex-1 rounded-xl bg-amber-600 py-3 text-xs font-bold text-white shadow-md hover:bg-amber-700 active:scale-95"
+                className="flex-1 rounded-xl bg-amber-700 py-3 text-sm font-bold text-white shadow-md hover:bg-amber-800 active:scale-95"
               >
                 Confirmer quand même
               </button>

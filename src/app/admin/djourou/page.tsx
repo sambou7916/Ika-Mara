@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { formatMontant, formatDate, formatDateTime } from "@/lib/utils/format";
@@ -365,13 +366,13 @@ export default function AdminDjourouPage() {
         <div
           className={`flex items-center justify-between rounded-xl p-4 text-sm font-medium shadow-lg transition-all ${
             notification.type === "ok"
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-700 text-white"
               : "bg-rose-600 text-white"
           }`}
         >
           <span>{notification.msg}</span>
-          <button onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
-            ✕
+          <button aria-label="Fermer" onClick={() => setNotification(null)} className="ml-3 text-white/80 hover:text-white">
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </button>
         </div>
       )}
@@ -397,7 +398,7 @@ export default function AdminDjourouPage() {
       {/* ========================================================================= */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Encours Total Crédit
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-primary-900 sm:text-2xl">
@@ -407,7 +408,7 @@ export default function AdminDjourouPage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Remboursé ce mois
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-emerald-700 sm:text-2xl">
@@ -417,7 +418,7 @@ export default function AdminDjourouPage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
             Crédits en retard
           </span>
           <p className="mt-1 font-mono text-xl font-bold text-rose-600 sm:text-2xl">
@@ -500,7 +501,7 @@ export default function AdminDjourouPage() {
 
             {demandes.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-xs text-gray-500">
-                ✨ Aucune demande de crédit en attente.
+                <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> Aucune demande de crédit en attente.
               </div>
             ) : (
               <div className="space-y-3">
@@ -529,7 +530,7 @@ export default function AdminDjourouPage() {
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs text-gray-400 block">Demandé</span>
+                          <span className="text-xs text-gray-500 block">Demandé</span>
                           <span className="font-mono text-base font-bold text-primary-900">
                             {formatMontant(d.montant)}
                           </span>
@@ -730,9 +731,9 @@ export default function AdminDjourouPage() {
                       type="button"
                       onClick={handleValiderCredit}
                       disabled={actionLoading || formMontant <= 0}
-                      className="rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-emerald-700 active:scale-95 disabled:opacity-40"
+                      className="rounded-xl bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-emerald-800 active:scale-95 disabled:opacity-40"
                     >
-                      {actionLoading ? "Création en cours…" : "✅ Valider le crédit & décaisser"}
+                      {actionLoading ? "Création en cours…" : "Valider le crédit & décaisser"}
                     </button>
                   </div>
                 </div>
@@ -853,7 +854,7 @@ export default function AdminDjourouPage() {
                                 setRepayMontant(0);
                                 setRepayAnticipe(false);
                               }}
-                              className="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700"
+                              className="rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-800"
                             >
                               Rembourser
                             </button>
@@ -989,7 +990,7 @@ export default function AdminDjourouPage() {
                   {creditsEnRetard.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-8 text-center text-emerald-700 font-bold">
-                        🎉 Aucun crédit en retard ! Tous les remboursements sont à jour.
+                        <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> Aucun crédit en retard ! Tous les remboursements sont à jour.
                       </td>
                     </tr>
                   ) : (
@@ -1113,7 +1114,7 @@ export default function AdminDjourouPage() {
                 type="button"
                 onClick={handleRembourser}
                 disabled={repayLoading || repayMontant <= 0}
-                className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 disabled:opacity-40"
+                className="rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 active:scale-95 disabled:opacity-40"
               >
                 {repayLoading ? "Enregistrement…" : "Confirmer le versement"}
               </button>

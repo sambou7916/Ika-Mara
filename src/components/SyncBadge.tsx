@@ -88,11 +88,11 @@ export default function SyncBadge() {
     <button
       type="button"
       onClick={handleClick}
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-all active:scale-95 ${
+      className={`inline-flex items-center gap-1.5 rounded-full min-h-[44px] px-3 text-sm font-semibold transition-all active:scale-95 ${
         state.isSyncing
           ? "bg-primary-50 text-primary-700 border border-primary-200"
           : effectiveOnline
-          ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
+          ? "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
           : "bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100"
       }`}
       aria-label="Statut de synchronisation - toucher pour gérer"
@@ -136,12 +136,12 @@ export default function SyncBadge() {
       {/* Compteur d'opérations en attente */}
       {hasPending && (
         <span
-          className={`ml-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-xs font-bold ${
+          className={`ml-0.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-xs font-bold ${
             (state.errorCount ?? 0) > 0
               ? "bg-red-600 text-white"
               : effectiveOnline
-              ? "bg-emerald-600 text-white"
-              : "bg-amber-600 text-white"
+              ? "bg-emerald-700 text-white"
+              : "bg-amber-700 text-white"
           }`}
           title={
             (state.errorCount ?? 0) > 0

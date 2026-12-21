@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { formatMontant, formatDate, formatDateTime } from "@/lib/utils/format";
@@ -490,16 +491,16 @@ export default function AdminPariPage() {
         <div
           className={`flex items-center justify-between rounded-xl p-4 text-sm font-medium shadow-lg transition-all ${
             notification.type === "ok"
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-700 text-white"
               : "bg-rose-600 text-white"
           }`}
         >
           <span>{notification.msg}</span>
-          <button
+          <button aria-label="Fermer"
             onClick={() => setNotification(null)}
             className="ml-3 text-white/80 hover:text-white"
           >
-            ✕
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </button>
         </div>
       )}
@@ -568,7 +569,7 @@ export default function AdminPariPage() {
           {/* Sélecteur horizontal de cycles */}
           {cycles.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
-              <span className="text-3xl">🤝</span>
+              <span className="text-3xl"><Icon name="users" className="inline h-9 w-9 align-[-0.15em]" /></span>
               <p className="mt-2 text-sm font-bold text-gray-900">
                 Aucun cycle de tontine existant
               </p>
@@ -666,20 +667,20 @@ export default function AdminPariPage() {
                         <button
                           onClick={() => setShowDecaissementModal(true)}
                           disabled={!tourCourant.cagnotte_suffisante}
-                          className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-700 active:scale-95 disabled:opacity-40"
+                          className="rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-800 active:scale-95 disabled:opacity-40"
                         >
-                          💰 Décaisser le tour courant
+                          <Icon name="wallet" className="inline h-4 w-4 align-[-0.15em]" /> Décaisser le tour courant
                         </button>
                       </div>
                     ) : (
                       <span className="rounded-xl bg-gray-100 px-4 py-2 text-xs font-bold text-gray-700">
-                        ✅ Tour déjà décaissé
+                        <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> Tour déjà décaissé
                       </span>
                     )}
 
                     {!tourCourant?.cagnotte_suffisante && tourCourant?.statut === "en_attente" && (
                       <div className="rounded-lg bg-rose-50 px-3 py-1.5 text-right text-xs font-semibold text-rose-700">
-                        ⚠️ Cagnotte insuffisante : manque {formatMontant(tourCourant.montant_manquant)}
+                        <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> Cagnotte insuffisante : manque {formatMontant(tourCourant.montant_manquant)}
                       </div>
                     )}
                   </div>
@@ -696,7 +697,7 @@ export default function AdminPariPage() {
                     >
                       {formatMontant(tourCourant?.cagnotte_collectee || 0)}
                     </p>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-gray-500">
                       Sur {formatMontant(tourCourant?.cagnotte_cible || selectedCycle.montant_pot)} requis
                     </span>
                   </div>
@@ -706,7 +707,7 @@ export default function AdminPariPage() {
                     <p className="font-mono text-xl font-bold text-purple-900">
                       {formatMontant(tourCourant?.commission_tour || 0)}
                     </p>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-gray-500">
                       {selectedCycle.parts_commission} part(s) × {formatMontant(selectedCycle.part_journaliere)}
                     </span>
                   </div>
@@ -730,7 +731,7 @@ export default function AdminPariPage() {
                     >
                       {tourCourant?.participants_retard.length || 0}
                     </p>
-                    <span className="text-xs text-gray-400">Cotisations incomplètes</span>
+                    <span className="text-xs text-gray-500">Cotisations incomplètes</span>
                   </div>
                 </div>
 
@@ -804,7 +805,7 @@ export default function AdminPariPage() {
                             : "Mélanger aléatoirement l'ordre"
                         }
                       >
-                        {tirageLoading ? "Tirage…" : "🎲 Tirage au sort"}
+                        {tirageLoading ? "Tirage…" : "Tirage au sort"}
                       </button>
                     </div>
                   )}
@@ -849,7 +850,7 @@ export default function AdminPariPage() {
                               >
                                 {t.membres?.prenom} {t.membres?.nom}
                               </Link>
-                              <span className="block text-xs text-gray-400">
+                              <span className="block text-xs text-gray-500">
                                 {t.membres?.telephone || "Sans tél"}
                               </span>
                             </td>
@@ -924,7 +925,7 @@ export default function AdminPariPage() {
           {/* Cartes récapitulatives */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-              <span className="text-xs font-bold text-gray-400 uppercase">Total Net Décaissé</span>
+              <span className="text-xs font-bold text-gray-500 uppercase">Total Net Décaissé</span>
               <p className="mt-1 font-mono text-2xl font-bold text-emerald-700">
                 {formatMontant(totauxDecaissements.total_decaisse)}
               </p>
@@ -932,7 +933,7 @@ export default function AdminPariPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-              <span className="text-xs font-bold text-gray-400 uppercase">Commissions Retenues</span>
+              <span className="text-xs font-bold text-gray-500 uppercase">Commissions Retenues</span>
               <p className="mt-1 font-mono text-2xl font-bold text-purple-900">
                 {formatMontant(totauxDecaissements.total_commissions)}
               </p>
@@ -940,7 +941,7 @@ export default function AdminPariPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-              <span className="text-xs font-bold text-gray-400 uppercase">Tours Versés</span>
+              <span className="text-xs font-bold text-gray-500 uppercase">Tours Versés</span>
               <p className="mt-1 font-mono text-2xl font-bold text-gray-900">
                 {totauxDecaissements.nombre}
               </p>
@@ -1012,7 +1013,7 @@ export default function AdminPariPage() {
               disabled={decaissements.length === 0}
               className="inline-flex items-center gap-1.5 rounded-xl border border-purple-300 bg-purple-50 px-3 py-2 text-xs font-bold text-purple-800 hover:bg-purple-100 disabled:opacity-40"
             >
-              <span>📥 Exporter Excel (.csv)</span>
+              <span><Icon name="download" className="inline h-4 w-4 align-[-0.15em]" /> Exporter Excel (.csv)</span>
             </button>
           </div>
 
@@ -1055,7 +1056,7 @@ export default function AdminPariPage() {
                             N° {d.membres?.numero}
                           </span>{" "}
                           · {d.membres?.prenom} {d.membres?.nom}
-                          <span className="block text-xs text-gray-400">
+                          <span className="block text-xs text-gray-500">
                             {d.membres?.telephone}
                           </span>
                         </td>
@@ -1312,7 +1313,7 @@ export default function AdminPariPage() {
                 type="button"
                 onClick={handleDecaisserTour}
                 disabled={decaissementLoading}
-                className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 disabled:opacity-50"
+                className="rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 active:scale-95 disabled:opacity-50"
               >
                 {decaissementLoading ? "Décaissement…" : "Confirmer le paiement"}
               </button>

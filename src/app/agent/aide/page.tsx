@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import Link from "next/link";
 
 /**
@@ -12,10 +13,10 @@ export default function AgentAidePage() {
       <div className="flex items-center gap-2 pt-1">
         <Link
           href="/agent/plus"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm active:scale-95 shrink-0"
           aria-label="Retour au menu Plus"
         >
-          ‹
+          <Icon name="chevronLeft" />
         </Link>
         <div>
           <h1 className="text-lg font-bold text-gray-900">Aide & Guide Agent</h1>
@@ -26,9 +27,9 @@ export default function AgentAidePage() {
       {/* Règle fondamentale : Pas de suppression */}
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
         <div className="flex items-start gap-3">
-          <span className="text-xl">⚠️</span>
+          <span className="text-xl"><Icon name="alert" className="inline h-5 w-5 align-[-0.15em]" /></span>
           <div className="space-y-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-amber-900">
+            <h2 className="text-sm font-semibold text-amber-900">
               Règle d'or : Aucune suppression financière
             </h2>
             <p className="text-xs leading-relaxed text-amber-800">
@@ -45,7 +46,7 @@ export default function AgentAidePage() {
         <h2 className="text-sm font-bold text-gray-900">1. Les trois volets IKA-MARA</h2>
         <div className="space-y-3 text-xs text-gray-600">
           <div className="rounded-xl bg-slate-50 p-3">
-            <p className="font-bold text-mara">💰 Ika-Mara (Épargne journalière)</p>
+            <p className="font-bold text-mara-dark"><Icon name="wallet" className="inline h-4 w-4 align-[-0.15em]" /> Ika-Mara (Épargne journalière)</p>
             <p className="mt-1">
               Dépôts quotidiens libres ou fixés par la souscription. Le membre peut demander un
               retrait à tout moment, dans la limite de son solde net disponible.
@@ -53,7 +54,7 @@ export default function AgentAidePage() {
           </div>
 
           <div className="rounded-xl bg-slate-50 p-3">
-            <p className="font-bold text-pari">🔄 Ika-Pari (Tontine à parts fixes)</p>
+            <p className="font-bold text-pari-dark"><Icon name="cycle" className="inline h-4 w-4 align-[-0.15em]" /> Ika-Pari (Tontine à parts fixes)</p>
             <p className="mt-1">
               Cotisations régulières pour des cycles tontiniers prédéterminés. Chaque membre cotise
               sa part quotidienne pour alimenter la cagnotte du cycle.
@@ -61,7 +62,7 @@ export default function AgentAidePage() {
           </div>
 
           <div className="rounded-xl bg-slate-50 p-3">
-            <p className="font-bold text-djourou">📋 Ika-Djourou (Crédit & Remboursements)</p>
+            <p className="font-bold text-djourou-dark"><Icon name="credit" className="inline h-4 w-4 align-[-0.15em]" /> Ika-Djourou (Crédit & Remboursements)</p>
             <p className="mt-1">
               Remboursement des échéances de crédit accordé par la direction. Le montant collecté
               diminue la dette restante du membre.
@@ -125,10 +126,10 @@ export default function AgentAidePage() {
         </p>
         <div className="mt-3 space-y-1.5 text-xs text-gray-700">
           <p>
-            📞 <strong>Permanence Siège :</strong> +223 70 00 00 00
+            <Icon name="call" className="inline h-4 w-4 align-[-0.15em]" /> <strong>Permanence Siège :</strong> +223 70 00 00 00
           </p>
           <p>
-            🏢 <strong>Direction des Opérations :</strong> Bamako, Mali
+            <Icon name="bank" className="inline h-4 w-4 align-[-0.15em]" /> <strong>Direction des Opérations :</strong> Bamako, Mali
           </p>
           <p>
             ⏰ <strong>Horaires support :</strong> Du Lundi au Samedi de 07h30 à 18h30
@@ -137,7 +138,7 @@ export default function AgentAidePage() {
       </section>
 
       {/* Version */}
-      <div className="pt-2 text-center text-xs text-gray-400">
+      <div className="pt-2 text-center text-xs text-gray-500">
         <p>IKA-MARA Mobile Agent — Version 1.0.0 (PWA)</p>
       </div>
     </div>

@@ -29,9 +29,22 @@
   .font-mono {
     font-variant-numeric: tabular-nums;
   }
+  /* Un montant ne se coupe jamais entre le nombre et le « F » */
+  .font-mono {
+    white-space: nowrap;
+  }
   /* Focus clavier visible et cohérent */
   :focus-visible {
     @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+  /* Doigts : au moins 44 px de haut sur téléphone et tablette */
+  @media (max-width: 1023px) {
+    button:not([role="switch"]),
+    select,
+    textarea,
+    input:not([type="checkbox"]):not([type="radio"]) {
+      min-height: 44px;
+    }
   }
   ::selection {
     @apply bg-primary-100 text-primary-900;
@@ -106,7 +119,7 @@
     @apply font-display text-base font-semibold text-slate-900;
   }
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-[0.18em] text-accent-600;
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-accent-700;
   }
 
   /* Alertes */
@@ -153,7 +166,24 @@
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   .safe-top {
     padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* Respecter le réglage « réduire les animations » du téléphone */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

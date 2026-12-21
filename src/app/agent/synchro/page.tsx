@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -101,10 +102,10 @@ export default function AgentSynchroPage() {
       <div className="flex items-center gap-2 pt-1">
         <Link
           href="/agent"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm active:scale-95 shrink-0"
           aria-label="Retour à l'accueil"
         >
-          ‹
+          <Icon name="chevronLeft" />
         </Link>
         <h1 className="text-lg font-bold text-gray-900">Synchronisation</h1>
       </div>
@@ -142,7 +143,7 @@ export default function AgentSynchroPage() {
             <p className="text-xs font-semibold text-amber-800">En attente</p>
           </div>
           <div className={`rounded-xl p-3 text-center ${enErreur.length ? "bg-red-50" : "bg-slate-50"}`}>
-            <p className={`text-2xl font-bold ${enErreur.length ? "text-red-700" : "text-gray-400"}`}>
+            <p className={`text-2xl font-bold ${enErreur.length ? "text-red-700" : "text-gray-500"}`}>
               {enErreur.length}
             </p>
             <p className={`text-xs font-semibold ${enErreur.length ? "text-red-800" : "text-gray-500"}`}>
@@ -174,7 +175,7 @@ export default function AgentSynchroPage() {
 
         {syncState.lastError && !occupe && (
           <p className="mt-3 rounded-xl bg-red-50 p-2.5 text-xs font-medium text-red-700">
-            ⚠️ {syncState.lastError}
+            <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {syncState.lastError}
           </p>
         )}
       </section>
@@ -221,7 +222,7 @@ export default function AgentSynchroPage() {
       {/* Opérations en erreur */}
       {enErreur.length > 0 && (
         <section className="space-y-2">
-          <h2 className="px-1 text-xs font-bold uppercase tracking-wider text-red-700">
+          <h2 className="px-1 text-sm font-semibold text-red-700">
             En erreur ({enErreur.length})
           </h2>
           <p className="px-1 text-xs text-gray-500">
@@ -244,10 +245,10 @@ export default function AgentSynchroPage() {
       {/* Opérations en attente */}
       <section className="space-y-2">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+          <h2 className="text-sm font-semibold text-gray-500">
             En attente ({enAttente.length})
           </h2>
-          <span className="text-xs text-gray-400">Envoi dans l&apos;ordre de saisie</span>
+          <span className="text-xs text-gray-500">Envoi dans l&apos;ordre de saisie</span>
         </div>
 
         {entries === undefined ? (
@@ -319,7 +320,7 @@ function LigneOutbox({
         </div>
       </div>
 
-      <p className="mt-1 text-xs text-gray-400">
+      <p className="mt-1 text-xs text-gray-500">
         Saisie {formatRelativeTime(new Date(entry.createdAt))}
         {entry.retries > 0 && ` · ${entry.retries} tentative(s)`}
         {" · "}réf. {entry.clientId.slice(0, 8)}

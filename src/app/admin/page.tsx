@@ -277,7 +277,7 @@ export default function AdminDashboardPage() {
               <tbody className="divide-y divide-gray-100 font-medium">
                 {loading && !data ? (
                   <tr>
-                    <td colSpan={6} className="p-8 text-center text-gray-400">
+                    <td colSpan={6} className="p-8 text-center text-gray-500">
                       Chargement des statistiques…
                     </td>
                   </tr>
@@ -296,7 +296,7 @@ export default function AdminDashboardPage() {
                           </span>
                           <div>
                             <p className="font-bold text-gray-900">{agent.nom}</p>
-                            <p className="text-xs font-mono text-gray-400">
+                            <p className="text-xs font-mono text-gray-500">
                               {agent.identifiant}
                             </p>
                           </div>
@@ -349,7 +349,7 @@ export default function AdminDashboardPage() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} className="p-8 text-center text-gray-400">
+                    <td colSpan={6} className="p-8 text-center text-gray-500">
                       Aucun agent trouvé pour cette période.
                     </td>
                   </tr>
@@ -372,7 +372,7 @@ export default function AdminDashboardPage() {
 const BLOC_COULEURS = {
   bleu: "bg-[#0f2a52] text-white",
   vert: "bg-[#1e7b6e] text-white",
-  rouge: "bg-[#e04e2a] text-white",
+  rouge: "bg-[#c43e1c] text-white",
   jaune: "bg-[#f6b93b] text-[#1f1a0e]",
   noir: "bg-[#121212] text-white",
   violet: "bg-[#6b4fa8] text-white",
@@ -394,9 +394,9 @@ function BlocCouleur({
 }) {
   const contenu = (
     <>
-      <p className="text-sm font-semibold opacity-90">{titre}</p>
+      <p className="text-sm font-semibold">{titre}</p>
       <p className="mt-3 font-mono text-3xl font-bold leading-none tracking-tight">{valeur}</p>
-      <p className="mt-3 text-sm opacity-80">{sousTitre}</p>
+      <p className="mt-3 text-sm">{sousTitre}</p>
     </>
   );
   const classes = `block rounded-md p-5 ${BLOC_COULEURS[couleur]}`;

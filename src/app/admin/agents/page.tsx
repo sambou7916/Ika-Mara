@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -146,7 +147,7 @@ export default function AdminAgentsPage() {
           onClick={handleOpenCreate}
           className="inline-flex items-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:bg-primary-800 active:scale-98 transition"
         >
-          <span>➕</span>
+          <span><Icon name="plus" className="inline h-4 w-4 align-[-0.15em]" /></span>
           <span>Créer un agent</span>
         </button>
       </div>
@@ -165,7 +166,7 @@ export default function AdminAgentsPage() {
 
       {error && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-semibold text-red-700">
-          ⚠️ {error}
+          <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {error}
         </div>
       )}
 
@@ -187,7 +188,7 @@ export default function AdminAgentsPage() {
             <tbody className="divide-y divide-gray-100 font-medium">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-gray-400">
+                  <td colSpan={7} className="p-8 text-center text-gray-500">
                     Chargement des agents…
                   </td>
                 </tr>
@@ -283,7 +284,7 @@ export default function AdminAgentsPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-gray-400">
+                  <td colSpan={7} className="p-8 text-center text-gray-500">
                     Aucun agent enregistré pour le moment.
                   </td>
                 </tr>
@@ -344,7 +345,7 @@ export default function AdminAgentsPage() {
                   placeholder="AGT-001"
                   className="mt-1 w-full rounded-xl border border-gray-300 p-2.5 text-xs font-mono font-bold uppercase focus:border-primary-500 focus:outline-none"
                 />
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-500">
                   Email technique associé : {formIdentifiant.toLowerCase().replace(/[^a-z0-9]/g, "")}@ika-mara.local
                 </span>
               </div>
@@ -363,7 +364,7 @@ export default function AdminAgentsPage() {
                   placeholder="123456"
                   className="mt-1 w-full rounded-xl border border-gray-300 p-2.5 text-xs font-mono text-center tracking-widest text-base focus:border-primary-500 focus:outline-none"
                 />
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-500">
                   L'agent pourra le modifier lors de sa première utilisation.
                 </span>
               </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useState, useEffect, useMemo, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -270,15 +271,16 @@ function DemandesContent() {
         <div className="flex items-center gap-2">
           <Link
             href={numero ? `/agent/fiche?numero=${numero}` : "/agent"}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
+            aria-label="Retour"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm active:scale-95"
           >
-            ‹
+            <Icon name="chevronLeft" />
           </Link>
           <h1 className="text-lg font-bold text-gray-900">Demandes de fonds</h1>
         </div>
 
-        <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-          Hors-ligne garanti
+        <span className="whitespace-nowrap text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+          Hors ligne OK
         </span>
       </div>
 
@@ -296,8 +298,8 @@ function DemandesContent() {
               : "text-gray-600 hover:text-gray-900"
           }`}
         >
-          <span>💸</span>
-          <span>Retrait (Ika-Mara)</span>
+          <span><Icon name="wallet" className="inline h-4 w-4 align-[-0.15em]" /></span>
+          <span>Retrait épargne</span>
         </button>
 
         <button
@@ -308,19 +310,19 @@ function DemandesContent() {
           }}
           className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all ${
             onglet === "credit"
-              ? "bg-white text-red-900 shadow-sm"
+              ? "bg-white text-djourou-dark shadow-sm"
               : "text-gray-600 hover:text-gray-900"
           }`}
         >
-          <span>📋</span>
-          <span>Crédit (Ika-Djourou)</span>
+          <span><Icon name="journal" className="inline h-4 w-4 align-[-0.15em]" /></span>
+          <span>Demande crédit</span>
         </button>
       </div>
 
       {/* Message d'erreur */}
       {erreur && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs font-medium text-red-800">
-          ⚠️ {erreur}
+          <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {erreur}
         </div>
       )}
 
@@ -330,7 +332,7 @@ function DemandesContent() {
         <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm space-y-2">
           <label
             htmlFor="numero"
-            className="block text-xs font-bold uppercase tracking-wider text-gray-600"
+            className="block text-sm font-semibold text-gray-600"
           >
             Numéro d&apos;adhérent (4 chiffres)
           </label>
@@ -388,7 +390,7 @@ function DemandesContent() {
                     (verifCreditExistant?.aUnCreditActif ||
                       verifCreditExistant?.aUneDemandeEnAttente) && (
                       <div className="mt-2 rounded-xl bg-amber-50 p-2.5 text-amber-900 border border-amber-200">
-                        ⚠️{" "}
+                        <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" />{" "}
                         {verifCreditExistant.aUnCreditActif
                           ? "Cet adhérent a déjà un crédit ouvert. Les crédits multiples sont interdits."
                           : "Une demande de crédit est déjà en cours d'étude."}
@@ -412,17 +414,17 @@ function DemandesContent() {
               <div className="flex items-center justify-between mb-1">
                 <label
                   htmlFor="montant"
-                  className="block text-xs font-bold uppercase tracking-wider text-gray-600"
+                  className="block text-sm font-semibold text-gray-600"
                 >
-                  Montant demandé (F CFA)
+                  Montant demandé
                 </label>
                 {onglet === "retrait" && soldeMaraDisponible !== undefined && (
                   <button
                     type="button"
                     onClick={() => setMontant(soldeMaraDisponible)}
-                    className="text-xs font-bold text-emerald-700 hover:underline"
+                    className="whitespace-nowrap px-2 text-sm font-bold text-emerald-800 hover:underline"
                   >
-                    Retirer la totalité ({formatMontant(soldeMaraDisponible)})
+                    Tout ({formatMontant(soldeMaraDisponible)})
                   </button>
                 )}
               </div>
@@ -437,7 +439,7 @@ function DemandesContent() {
                   placeholder="10 000"
                   className="w-full rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3.5 text-right font-mono text-2xl font-bold text-gray-900 focus:border-primary-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100"
                 />
-                <span className="absolute left-4 top-4 text-sm font-bold text-gray-400">
+                <span className="absolute left-4 top-4 text-sm font-bold text-gray-500">
                   F CFA
                 </span>
               </div>
@@ -448,7 +450,7 @@ function DemandesContent() {
               <div>
                 <label
                   htmlFor="motifRetrait"
-                  className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1"
+                  className="block text-sm font-semibold text-gray-600 mb-1"
                 >
                   Motif du retrait (facultatif)
                 </label>
@@ -468,7 +470,7 @@ function DemandesContent() {
               <>
                 {/* Durée en puces : 3 mois, 6 mois, 12 mois + Autre */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
+                  <label className="block text-sm font-semibold text-gray-600 mb-1.5">
                     Durée de remboursement
                   </label>
                   <div className="grid grid-cols-4 gap-1.5">
@@ -479,7 +481,7 @@ function DemandesContent() {
                         onClick={() => setDureeMoisPuce(m)}
                         className={`rounded-xl py-2.5 text-xs font-bold border transition-all ${
                           dureeMoisPuce === m
-                            ? "bg-red-50 border-red-600 text-red-900 ring-2 ring-red-500/20"
+                            ? "bg-djourou-light border-djourou text-djourou-dark ring-2 ring-djourou/20"
                             : "border-gray-200 text-gray-700 bg-white hover:bg-gray-50"
                         }`}
                       >
@@ -492,7 +494,7 @@ function DemandesContent() {
                       onClick={() => setDureeMoisPuce("autre")}
                       className={`rounded-xl py-2.5 text-xs font-bold border transition-all ${
                         dureeMoisPuce === "autre"
-                          ? "bg-red-50 border-red-600 text-red-900 ring-2 ring-red-500/20"
+                          ? "bg-djourou-light border-djourou text-djourou-dark ring-2 ring-djourou/20"
                           : "border-gray-200 text-gray-700 bg-white hover:bg-gray-50"
                       }`}
                     >
@@ -522,7 +524,7 @@ function DemandesContent() {
                 <div>
                   <label
                     htmlFor="objetCredit"
-                    className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1"
+                    className="block text-sm font-semibold text-gray-600 mb-1"
                   >
                     Objet du crédit (obligatoire)
                   </label>
@@ -538,7 +540,7 @@ function DemandesContent() {
 
                 {/* Garantie / Caution : Nom + Téléphone */}
                 <div className="border-t border-gray-100 pt-3 space-y-3">
-                  <span className="block text-xs font-bold uppercase tracking-wider text-gray-600">
+                  <span className="block text-sm font-semibold text-gray-600">
                     Garantie / Caution
                   </span>
 
@@ -581,7 +583,7 @@ function DemandesContent() {
 
                 {/* Règle d'octroi : pas d'accord par l'agent */}
                 <div className="rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900 leading-tight border border-amber-200">
-                  🔒 <strong className="font-bold">Décision réservée à l&apos;administrateur :</strong>{" "}
+                  <Icon name="lock" className="inline h-4 w-4 align-[-0.15em]" /> <strong className="font-bold">Décision réservée à l&apos;administrateur :</strong>{" "}
                   Le crédit n&apos;est jamais accordé par l&apos;agent. La demande reste soumise avec le statut « En attente » jusqu&apos;à validation par la direction.
                 </div>
               </>
@@ -604,7 +606,7 @@ function DemandesContent() {
               className={`w-full flex items-center justify-center gap-2 rounded-2xl py-4 px-4 font-bold text-white shadow-md active:scale-95 transition-all text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
                 onglet === "retrait"
                   ? "bg-emerald-700 hover:bg-emerald-800 shadow-emerald-700/20"
-                  : "bg-red-700 hover:bg-red-800 shadow-red-700/20"
+                  : "bg-djourou hover:bg-djourou-dark shadow-djourou/20"
               }`}
             >
               {loading ? (

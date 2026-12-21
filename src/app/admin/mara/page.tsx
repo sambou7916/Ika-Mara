@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { formatMontant, formatDate, formatDateTime } from "@/lib/utils/format";
@@ -413,16 +414,16 @@ export default function AdminMaraPage() {
         <div
           className={`flex items-center justify-between rounded-xl p-4 text-sm font-medium shadow-lg transition-all ${
             notification.type === "ok"
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-700 text-white"
               : "bg-rose-600 text-white"
           }`}
         >
           <span>{notification.msg}</span>
-          <button
+          <button aria-label="Fermer"
             onClick={() => setNotification(null)}
             className="ml-3 text-white/80 hover:text-white"
           >
-            ✕
+            <Icon name="close" className="inline h-4 w-4 align-[-0.15em]" />
           </button>
         </div>
       )}
@@ -558,7 +559,7 @@ export default function AdminMaraPage() {
             <button
               onClick={() => fetchData()}
               disabled={loading}
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 active:scale-95 disabled:opacity-50"
+              className="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 active:scale-95 disabled:opacity-50"
             >
               {loading ? "Chargement…" : "Appliquer les filtres"}
             </button>
@@ -582,7 +583,7 @@ export default function AdminMaraPage() {
               disabled={depots.length === 0}
               className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40"
             >
-              <span>📥 Exporter Excel (.csv)</span>
+              <span><Icon name="download" className="inline h-4 w-4 align-[-0.15em]" /> Exporter Excel (.csv)</span>
             </button>
           )}
 
@@ -592,7 +593,7 @@ export default function AdminMaraPage() {
               disabled={soldes.length === 0}
               className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-40"
             >
-              <span>📥 Exporter les soldes (.csv)</span>
+              <span><Icon name="download" className="inline h-4 w-4 align-[-0.15em]" /> Exporter les soldes (.csv)</span>
             </button>
           )}
         </div>
@@ -613,7 +614,7 @@ export default function AdminMaraPage() {
           {/* Cartes des totaux */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-              <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+              <span className="text-xs font-bold tracking-wider text-gray-500 uppercase">
                 Aujourd'hui
               </span>
               <p className="mt-1 font-mono text-xl font-bold text-emerald-700 sm:text-2xl">
@@ -623,7 +624,7 @@ export default function AdminMaraPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-              <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+              <span className="text-xs font-bold tracking-wider text-gray-500 uppercase">
                 Ce mois
               </span>
               <p className="mt-1 font-mono text-xl font-bold text-gray-900 sm:text-2xl">
@@ -633,7 +634,7 @@ export default function AdminMaraPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
-              <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+              <span className="text-xs font-bold tracking-wider text-gray-500 uppercase">
                 Cette année
               </span>
               <p className="mt-1 font-mono text-xl font-bold text-gray-900 sm:text-2xl">
@@ -690,7 +691,7 @@ export default function AdminMaraPage() {
                             <span className="font-semibold text-gray-900">
                               {formatDate(d.date_operation)}
                             </span>
-                            <span className="block text-xs text-gray-400">
+                            <span className="block text-xs text-gray-500">
                               {new Date(d.cree_le).toLocaleTimeString("fr-FR", {
                                 hour: "2-digit",
                                 minute: "2-digit",
@@ -772,7 +773,7 @@ export default function AdminMaraPage() {
 
           {retraits.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
-              <span className="text-3xl">✨</span>
+              <span className="text-3xl"><Icon name="check" className="inline h-9 w-9 align-[-0.15em]" /></span>
               <p className="mt-2 text-sm font-bold text-gray-900">
                 Toutes les demandes de retrait ont été traitées
               </p>
@@ -800,7 +801,7 @@ export default function AdminMaraPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="block text-xs font-semibold text-gray-400">
+                      <span className="block text-xs font-semibold text-gray-500">
                         Montant demandé
                       </span>
                       <span className="font-mono text-xl font-bold text-emerald-900">
@@ -849,17 +850,17 @@ export default function AdminMaraPage() {
                   <div className="mt-3 flex flex-wrap gap-2 text-xs">
                     {!r.solde_suffisant && (
                       <span className="inline-flex items-center rounded-md bg-rose-100 px-2 py-0.5 font-semibold text-rose-800">
-                        ⚠️ Solde insuffisant pour ce montant
+                        <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> Solde insuffisant pour ce montant
                       </span>
                     )}
                     {!r.delai_atteint && (
                       <span className="inline-flex items-center rounded-md bg-amber-100 px-2 py-0.5 font-semibold text-amber-800">
-                        ⚠️ Délai minimal de retrait non atteint ({r.anciennete_jours}/{parametres.delai_min_retrait_jours} j)
+                        <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> Délai minimal de retrait non atteint ({r.anciennete_jours}/{parametres.delai_min_retrait_jours} j)
                       </span>
                     )}
                     {r.peut_valider && (
                       <span className="inline-flex items-center rounded-md bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">
-                        ✅ Toutes les conditions sont remplies
+                        <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> Toutes les conditions sont remplies
                       </span>
                     )}
                   </div>
@@ -893,7 +894,7 @@ export default function AdminMaraPage() {
                     <button
                       onClick={() => setRetraitToValidate(r)}
                       disabled={!r.peut_valider}
-                      className="rounded-xl bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 disabled:opacity-40"
+                      className="rounded-xl bg-emerald-700 px-4 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 active:scale-95 disabled:opacity-40"
                     >
                       Valider le retrait
                     </button>
@@ -993,7 +994,7 @@ export default function AdminMaraPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
-              <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+              <span className="text-xs font-bold tracking-wider text-gray-500 uppercase">
                 Membres avec épargne active
               </span>
               <p className="mt-1 font-mono text-3xl font-bold text-gray-900">
@@ -1134,7 +1135,7 @@ export default function AdminMaraPage() {
                 type="button"
                 onClick={handleValiderRetrait}
                 disabled={submittingAction}
-                className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95 disabled:opacity-50"
+                className="rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 active:scale-95 disabled:opacity-50"
               >
                 {submittingAction ? "Validation en cours…" : "Confirmer le retrait"}
               </button>

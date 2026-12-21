@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -147,10 +148,10 @@ export default function AdminMembreDetailPage({
         <div className="flex items-center gap-3">
           <Link
             href="/admin/membres"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95 shrink-0"
             aria-label="Retour à la liste"
           >
-            ‹
+            <Icon name="chevronLeft" />
           </Link>
           <div>
             <h1 className="text-xl font-bold text-gray-950 sm:text-2xl">
@@ -189,12 +190,12 @@ export default function AdminMembreDetailPage({
 
       {error && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-semibold text-red-700">
-          ⚠️ {error}
+          <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {error}
         </div>
       )}
 
       {loading && !membre ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-12 text-center text-xs text-gray-400">
+        <div className="rounded-2xl border border-gray-200 bg-white p-12 text-center text-xs text-gray-500">
           Chargement des détails du membre…
         </div>
       ) : membre ? (
@@ -215,22 +216,22 @@ export default function AdminMembreDetailPage({
                     {membre.profession || "Profession non renseignée"} · {membre.quartier || "Quartier non renseigné"}
                   </p>
                   <p className="mt-1 text-xs font-mono font-semibold text-primary-700">
-                    📞 {membre.telephone || "Aucun téléphone"}
+                    <Icon name="call" className="inline h-4 w-4 align-[-0.15em]" /> {membre.telephone || "Aucun téléphone"}
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 border-t border-gray-100 pt-3 text-xs">
                 <div>
-                  <span className="text-xs text-gray-400">Date d'inscription</span>
+                  <span className="text-xs text-gray-500">Date d'inscription</span>
                   <p className="font-semibold text-gray-800">{formatDate(membre.cree_le)}</p>
                 </div>
                 <div>
-                  <span className="text-xs text-gray-400">Statut du dossier</span>
+                  <span className="text-xs text-gray-500">Statut du dossier</span>
                   <p className="font-semibold text-gray-800 capitalize">{membre.statut}</p>
                 </div>
                 <div>
-                  <span className="text-xs text-gray-400">Nombre d'opérations</span>
+                  <span className="text-xs text-gray-500">Nombre d'opérations</span>
                   <p className="font-semibold text-gray-800 font-mono">{operations.length}</p>
                 </div>
               </div>
@@ -238,12 +239,12 @@ export default function AdminMembreDetailPage({
 
             {/* Carte Agent Référent */}
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
                 Agent Référent Terrain
               </span>
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-sm font-bold text-gray-800">
-                  👤
+                  <Icon name="user" className="inline h-4 w-4 align-[-0.15em]" />
                 </span>
                 <div>
                   <p className="text-sm font-bold text-gray-900">
@@ -267,7 +268,7 @@ export default function AdminMembreDetailPage({
             {/* Mara */}
             <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                💰 Ika-Mara (Épargne)
+                <Icon name="wallet" className="inline h-4 w-4 align-[-0.15em]" /> Ika-Mara (Épargne)
               </span>
               <p className="mt-2 text-2xl font-bold text-gray-900 font-mono">
                 {formatMontant(soldeMara)}
@@ -280,7 +281,7 @@ export default function AdminMembreDetailPage({
             {/* Pari */}
             <div className="rounded-2xl border border-primary-100 bg-white p-4 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-wider text-primary-800">
-                🔄 Ika-Pari (Tontine)
+                <Icon name="cycle" className="inline h-4 w-4 align-[-0.15em]" /> Ika-Pari (Tontine)
               </span>
               <p className="mt-2 text-2xl font-bold text-gray-900 font-mono">
                 {formatMontant(soldePari)}
@@ -293,7 +294,7 @@ export default function AdminMembreDetailPage({
             {/* Djourou */}
             <div className="rounded-2xl border border-purple-100 bg-white p-4 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-wider text-purple-800">
-                📋 Ika-Djourou (Crédit)
+                <Icon name="credit" className="inline h-4 w-4 align-[-0.15em]" /> Ika-Djourou (Crédit)
               </span>
               <p className="mt-2 text-2xl font-bold text-gray-900 font-mono">
                 {formatMontant(soldeDjourou)}
@@ -345,7 +346,7 @@ export default function AdminMembreDetailPage({
                   {/* Historique des modifications pour cette souscription */}
                   {sub.historique_souscriptions && sub.historique_souscriptions.length > 0 && (
                     <div className="mt-2 border-t border-gray-200/60 pt-2 space-y-1">
-                      <span className="text-xs font-bold uppercase text-gray-400">
+                      <span className="text-xs font-bold uppercase text-gray-500">
                         Historique tarifaire
                       </span>
                       {sub.historique_souscriptions.slice(0, 3).map((h) => (
@@ -404,7 +405,7 @@ export default function AdminMembreDetailPage({
                             isAnnulation
                               ? "bg-red-50/30 text-red-900"
                               : isAlreadyAnnulee
-                              ? "bg-gray-50 text-gray-400 line-through"
+                              ? "bg-gray-50 text-gray-500 line-through"
                               : "hover:bg-slate-50"
                           }`}
                         >
@@ -475,7 +476,7 @@ export default function AdminMembreDetailPage({
                     })
                   ) : (
                     <tr>
-                      <td colSpan={8} className="p-8 text-center text-gray-400">
+                      <td colSpan={8} className="p-8 text-center text-gray-500">
                         Aucun mouvement financier enregistré pour ce membre.
                       </td>
                     </tr>
@@ -528,7 +529,7 @@ export default function AdminMembreDetailPage({
 
               {cancelError && (
                 <div className="rounded-xl bg-red-50 p-2.5 text-xs font-semibold text-red-700 border border-red-200">
-                  ⚠️ {cancelError}
+                  <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {cancelError}
                 </div>
               )}
 

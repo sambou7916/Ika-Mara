@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
 import { useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -107,10 +108,10 @@ export default function AgentComptePage() {
       <div className="flex items-center gap-2 pt-1">
         <Link
           href="/agent/plus"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm active:scale-95 shrink-0"
           aria-label="Retour au menu Plus"
         >
-          ‹
+          <Icon name="chevronLeft" />
         </Link>
         <div>
           <h1 className="text-lg font-bold text-gray-900">Mon compte</h1>
@@ -141,7 +142,7 @@ export default function AgentComptePage() {
         </div>
 
         {agentAuth?.lastLoginAt && (
-          <div className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-400">
+          <div className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-500">
             Dernière connexion : {formatDateTime(new Date(agentAuth.lastLoginAt))}
           </div>
         )}
@@ -151,7 +152,7 @@ export default function AgentComptePage() {
       <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600 text-base">
-            🔒
+            <Icon name="lock" className="inline h-5 w-5 align-[-0.15em]" />
           </span>
           <div>
             <h2 className="text-sm font-bold text-gray-900">Changer de code PIN</h2>
@@ -210,13 +211,13 @@ export default function AgentComptePage() {
 
           {pinError && (
             <div className="rounded-xl bg-red-50 p-2.5 text-xs font-semibold text-red-600 border border-red-200">
-              ⚠️ {pinError}
+              <Icon name="alert" className="inline h-4 w-4 align-[-0.15em]" /> {pinError}
             </div>
           )}
 
           {pinSuccess && (
             <div className="rounded-xl bg-emerald-50 p-2.5 text-xs font-semibold text-emerald-700 border border-emerald-200">
-              ✓ {pinSuccess}
+              <Icon name="check" className="inline h-4 w-4 align-[-0.15em]" /> {pinSuccess}
             </div>
           )}
 
@@ -229,7 +230,7 @@ export default function AgentComptePage() {
           <button
             type="submit"
             disabled={isUpdatingPin}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-primary-700 py-3 text-xs font-bold text-white shadow-sm hover:bg-primary-800 active:scale-98 disabled:opacity-50"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-primary-700 py-3 text-sm font-bold text-white shadow-sm hover:bg-primary-800 active:scale-98 disabled:opacity-50"
           >
             {isUpdatingPin ? "Modification en cours..." : "Modifier mon code PIN"}
           </button>
